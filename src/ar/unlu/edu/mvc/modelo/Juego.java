@@ -201,6 +201,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         Jugador lider = this.jugadores.getFirst();
         List<Jugador> lideres = new ArrayList<>();
         for (Color color : Color.values()){
+            lideres.clear();
             for (Jugador jugador : this.jugadores) {
                 int cartasJugador = jugador.getArea().getCantidadDeCartasPorColor(color);
                 int cartasLider = lider.getArea().getCantidadDeCartasPorColor(color);
