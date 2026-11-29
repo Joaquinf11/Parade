@@ -97,7 +97,7 @@ public class Controlador implements IControladorRemoto {
 
     private String getNombreGanador() {
         try {
-            return this.juego.definirGanador().getNombre();
+            return this.juego.getGanador().getNombre();
         } catch (RemoteException e) {
             e.printStackTrace();
         }

@@ -33,7 +33,7 @@ public interface IJuego  extends IObservableRemoto, Serializable {
 
     Collection<List<String>> listarCartasArea(String nombreJugador) throws RemoteException;
 
-    IJugador definirGanador() throws RemoteException;
+    IJugador getGanador() throws RemoteException;
 
     int getCantidadCartasMazo() throws RemoteException;
 

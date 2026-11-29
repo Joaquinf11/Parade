@@ -18,6 +18,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     private Ronda ronda;
     private Evento ultimoEvento;
     private TablaTop tablaTop;
+    private Jugador ganador;
 
     public Juego() {
         this.jugadores = new LinkedList<>();
@@ -76,6 +77,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         this.carnaval = new Carnaval();
         this.mazo = new Mazo();
         this.ronda = null;
+        this.ganador = null;
         this.empezarJuego();
     }
 
@@ -176,6 +178,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     public void finJuego() {
         agregarCartasEnManoAlArea();
         this.calcularPuntos();
+        this.ganador = definirGanador();
         this.notificar(Evento.FIN_JUEGO);
     }
 
@@ -227,8 +230,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         }
     }
 
-    @Override
-    public Jugador definirGanador() throws RemoteException {
+    Jugador definirGanador() {
         List<Jugador> jugadoresConMenosPuntos = new ArrayList<>();
         Jugador jugador_anterior = this.jugadores.getFirst();
         for (Jugador jugador : this.jugadores) {
@@ -258,6 +260,11 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         }
         return jugador_anterior;
 
+    }
+
+    @Override
+    public IJugador getGanador() throws RemoteException {
+        return this.ganador;
     }
 
     public boolean sePuedeComenzar() throws RemoteException {
