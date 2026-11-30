@@ -27,7 +27,8 @@ public class Ronda implements Serializable {
         this.tiroCarta = false;
     }
 
-    public void tirarCarta(int cartaElegida) throws JuegoException {
+    public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
+        validarTurno(jugador);
         if (this.tiroCarta) {
             throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
         }
@@ -39,7 +40,8 @@ public class Ronda implements Serializable {
         this.cartaTirada = carta;
     }
 
-    public void analizarCartasCarnaval(List<Integer> cartasElegidas) throws JuegoException {
+    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+        validarTurno(jugador);
         if (!this.tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval", TipoException.CARTA_EXCEPTION);
         }
@@ -57,10 +59,10 @@ public class Ronda implements Serializable {
                 }
             }
         }
-        asginarCartasCarnaval(cartasElegidas);
+        asginarCartasCarnaval(jugador, cartasElegidas);
     }
 
-    private void asginarCartasCarnaval( List<Integer> cartasElegidas) throws JuegoException {
+    private void asginarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
         List<Carta> cartasCarnaval = this.carnaval.getCartas(cartasElegidas);
         for (Carta cartaCarnaval : cartasCarnaval) {
             if (this.cartaTirada.equalsColor(cartaCarnaval) || cartaCarnaval.getValor() <= this.cartaTirada.getValor()) {
@@ -70,10 +72,11 @@ public class Ronda implements Serializable {
         }
         this.juego.notificar(Evento.CARTA_AGREGADA_AREA);
         this.indicesCartasElegidas = cartasElegidas;
-        this.finTurno();
+        this.finTurno(jugador);
     }
 
-    public void finTurno() throws JuegoException {
+    public void finTurno(String jugador) throws JuegoException {
+        validarTurno(jugador);
         if (!tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de finalizar tu turno",TipoException.CARTA_EXCEPTION);
         }
@@ -94,6 +97,12 @@ public class Ronda implements Serializable {
             this.indicesCartasElegidas=null;
             this.jugadores.add(this.jugadorTurno);
             this.cambiarTurno();
+        }
+    }
+
+    protected void validarTurno(String jugador) throws JuegoException {
+        if (!this.jugadorTurno.getNombre().equals(jugador)) {
+            throw new JuegoException("No es tu turno", TipoException.TURNO_INVALIDO);
         }
     }
 

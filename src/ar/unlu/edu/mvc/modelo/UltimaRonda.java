@@ -16,7 +16,8 @@ public class UltimaRonda extends Ronda implements Serializable {
 
 
     @Override
-    public void finTurno() throws JuegoException {
+    public void finTurno(String jugador) throws JuegoException {
+        validarTurno(jugador);
         boolean faltanCartasCarnaval=this.carnaval.faltaAgarrarCartas(this.carnaval.getUltimaCarta(), indicesCartasElegidas);
         if (tiroCarta && !faltanCartasCarnaval) {
             this.juego.notificar(Evento.FIN_TURNO);

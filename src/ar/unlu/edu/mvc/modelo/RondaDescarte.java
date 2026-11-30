@@ -19,15 +19,17 @@ public class RondaDescarte extends Ronda implements Serializable {
     }
 
     @Override
-    public void tirarCarta(int cartaElegida) throws JuegoException {
+    public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
+        validarTurno(jugador);
         this.jugadorTurno.quitarCarta(cartaElegida);
         juego.notificar(Evento.CARTA_DESCARTADA);
         this.tiroCarta=true;
-        this.finTurno();
+        this.finTurno(jugador);
     }
 
     @Override
-    public void finTurno() throws JuegoException {
+    public void finTurno(String jugador) throws JuegoException {
+        validarTurno(jugador);
         if (tiroCarta) {
             this.juego.notificar(Evento.FIN_TURNO);
             if (esFinDeRonda()) {

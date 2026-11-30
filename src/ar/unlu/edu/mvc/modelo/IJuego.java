@@ -21,15 +21,15 @@ public interface IJuego  extends IObservableRemoto, Serializable {
 
     void empezarJuego() throws JuegoException, RemoteException;
 
-    void tirarCarta(int indice) throws JuegoException, RemoteException;
+    void tirarCarta(String jugador, int indice) throws JuegoException, RemoteException;
 
-    void analizarCartasCarnaval(List<Integer> indices) throws JuegoException, RemoteException;
+    void analizarCartasCarnaval(String jugador, List<Integer> indices) throws JuegoException, RemoteException;
 
     List<String> listarCartasCarnaval()throws RemoteException;
 
     List<String> listarCartasEnMano(String nombre)throws RemoteException;
 
-    void finalizarTurno()throws JuegoException, RemoteException;
+    void finalizarTurno(String jugador) throws JuegoException, RemoteException;
 
     Collection<List<String>> listarCartasArea(String nombreJugador) throws RemoteException;
 

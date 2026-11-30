@@ -192,7 +192,7 @@ public class Controlador implements IControladorRemoto {
 
     public void jugarCarta(int cartaMano ){
         try {
-            this.juego.tirarCarta(cartaMano);
+            this.juego.tirarCarta(this.jugador, cartaMano);
         } catch (RemoteException e) {
             e.printStackTrace();
 
@@ -204,7 +204,7 @@ public class Controlador implements IControladorRemoto {
 
     public void analizarCartasCarnaval(List<Integer> elegidas){
         try {
-            this.juego.analizarCartasCarnaval(elegidas);
+            this.juego.analizarCartasCarnaval(this.jugador, elegidas);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -225,7 +225,7 @@ public class Controlador implements IControladorRemoto {
 
     public void finalizarTurno() {
         try {
-            this.juego.finalizarTurno();
+            this.juego.finalizarTurno(this.jugador);
         }
         catch (RemoteException e) {
             e.printStackTrace();

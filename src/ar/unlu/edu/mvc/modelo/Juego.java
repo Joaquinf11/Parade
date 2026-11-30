@@ -5,7 +5,6 @@ import ar.edu.unlu.rmimvc.observer.ObservableRemoto;
 import ar.unlu.edu.mvc.exceptions.JuegoException;
 import ar.unlu.edu.mvc.exceptions.TipoException;
 
-import java.io.File;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -24,18 +23,19 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         this.jugadores = new LinkedList<>();
         this.carnaval = new Carnaval();
         this.mazo = new Mazo();
-        Serializador serializador = new Serializador("TablaTop");
+        this.tablaTop = cargarTablaTop();
+    }
+
+    private TablaTop cargarTablaTop() {
         try {
-            File archivo = new File("TablaTop");
-            if (archivo.exists()) {
-                this.tablaTop = (TablaTop) serializador.recuperar();
-            } else {
-                this.tablaTop = new TablaTop();
+            Object recuperado = new Serializador("TablaTop").recuperar();
+            if (recuperado instanceof TablaTop) {
+                return (TablaTop) recuperado;
             }
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         }
-
+        return new TablaTop();
     }
 
     @Override
@@ -161,18 +161,18 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     }
 
     @Override
-    public void tirarCarta(int cartaElegida) throws JuegoException, RemoteException {
-        this.ronda.tirarCarta(cartaElegida);
+    public void tirarCarta(String jugador, int cartaElegida) throws JuegoException, RemoteException {
+        this.ronda.tirarCarta(jugador, cartaElegida);
     }
 
     @Override
-    public void analizarCartasCarnaval(List<Integer> cartasElegidas) throws JuegoException, RemoteException {
-        this.ronda.analizarCartasCarnaval(cartasElegidas);
+    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
+        this.ronda.analizarCartasCarnaval(jugador, cartasElegidas);
     }
 
     @Override
-    public void finalizarTurno() throws JuegoException, RemoteException {
-        this.ronda.finTurno();
+    public void finalizarTurno(String jugador) throws JuegoException, RemoteException {
+        this.ronda.finTurno(jugador);
     }
 
     public void finJuego() {
@@ -259,7 +259,6 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
             e.printStackTrace();
         }
         return jugador_anterior;
-
     }
 
     @Override
