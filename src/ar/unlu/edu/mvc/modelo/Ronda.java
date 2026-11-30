@@ -27,12 +27,10 @@ public class Ronda implements Serializable {
         this.tiroCarta = false;
     }
 
-    protected void cambiarTurno() {
-        this.jugadorTurno = this.jugadores.remove();
-        this.juego.notificar(Evento.CAMBIO_TURNO);
-    }
-
     public void tirarCarta(int cartaElegida) throws JuegoException {
+        if (this.tiroCarta) {
+            throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
+        }
         Carta carta = this.jugadorTurno.elegirCarta(cartaElegida);
         this.juego.notificar(Evento.CARTA_TIRADA);
         this.carnaval.agregarCarta(carta);
@@ -42,6 +40,9 @@ public class Ronda implements Serializable {
     }
 
     public void analizarCartasCarnaval(List<Integer> cartasElegidas) throws JuegoException {
+        if (!this.tiroCarta) {
+            throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval", TipoException.CARTA_EXCEPTION);
+        }
         if (!this.carnaval.puedeAgarrarCarnaval(this.cartaTirada)) {
             throw new JuegoException("La carta tirada: " + this.cartaTirada.toString() + " tiene mayor valor a la cantidad de cartas que hay en el carnaval", TipoException.CARTA_EXCEPTION);
         } else if (this.carnaval.agarroCartasSalvadasCarnaval(this.cartaTirada.getValor(), cartasElegidas)) {
@@ -73,27 +74,33 @@ public class Ronda implements Serializable {
     }
 
     public void finTurno() throws JuegoException {
-        boolean faltanCartasCarnaval=this.carnaval.faltaAgarrarCartas(this.cartaTirada, indicesCartasElegidas);
-        if (tiroCarta && !faltanCartasCarnaval) {
-            this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
-            this.juego.notificar(Evento.FIN_TURNO);
-            if (!this.mazo.tieneCartas()){
-                juego.notificar(Evento.MAZO_SIN_CARTAS);
-            }
-            if (esFinDeRonda()){
-                this.jugadores.add(this.jugadorTurno);
-                this.juego.setUltimaRonda(this.jugadores);
-            }
-            else {
-                this.indicesCartasElegidas=null;
-                this.jugadores.add(this.jugadorTurno);
-                this.cambiarTurno();
-            }
-        } else if (faltanCartasCarnaval) {
-            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
-        } else{
+        if (!tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de finalizar tu turno",TipoException.CARTA_EXCEPTION);
         }
+        boolean faltanCartasCarnaval=this.carnaval.faltaAgarrarCartas(this.cartaTirada, indicesCartasElegidas);
+        if (faltanCartasCarnaval) {
+            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
+        }
+        this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
+        this.juego.notificar(Evento.FIN_TURNO);
+        if (!this.mazo.tieneCartas()){
+            juego.notificar(Evento.MAZO_SIN_CARTAS);
+        }
+        if (esFinDeRonda()){
+            this.jugadores.add(this.jugadorTurno);
+            this.juego.setUltimaRonda(this.jugadores);
+        }
+        else {
+            this.indicesCartasElegidas=null;
+            this.jugadores.add(this.jugadorTurno);
+            this.cambiarTurno();
+        }
+    }
+
+    protected void cambiarTurno() {
+        this.jugadorTurno = this.jugadores.remove();
+        this.tiroCarta = false;
+        this.juego.notificar(Evento.CAMBIO_TURNO);
     }
 
     public boolean esFinDeRonda(){
