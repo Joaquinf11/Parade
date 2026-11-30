@@ -21,6 +21,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     private JPanel panelPrincipalMenuInicial;
     private JPanel panelPrincipalIngresarJugador;
     private JPanel panelPrincipalJuego;
+    private JPanel panelPrincipalCargarPartida;
 
     private String jugador;
     private TipoPanel ultimoTipoPanel;
@@ -124,6 +125,7 @@ public class VistaGrafica extends  JFrame implements IVista {
 
         JMenu tabla = new JMenu("Ranking");
         JMenuItem ranking = new JMenuItem("Ver tabla");
+        ranking.setBackground(new Color(201,217,5));
         ranking.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -221,6 +223,12 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.ultimoTipoPanel =TipoPanel.INGRESAR_JUGADOR;
     }
 
+    public void mostrarCargarPartida(){
+        setContentPane(this.panelPrincipalCargarPartida);
+        panelPrincipalCargarPartida.updateUI();
+        this.ultimoTipoPanel = TipoPanel.CARGAR_PARTIDA;
+    }
+
     public void mostrarVentanaJuego(){
         setContentPane(this.panelPrincipalJuego);
         panelPrincipalJuego.updateUI();
@@ -255,6 +263,7 @@ public class VistaGrafica extends  JFrame implements IVista {
             case  MENU_INICIAL -> { setContentPane(this.panelPrincipalMenuInicial); panelPrincipalMenuInicial.updateUI();}
             case INGRESAR_JUGADOR -> { setContentPane(this.panelPrincipalIngresarJugador);panelPrincipalIngresarJugador.updateUI();}
             case JUEGO -> { setContentPane(this.panelPrincipalJuego); panelPrincipalJuego.updateUI();}
+            case CARGAR_PARTIDA -> { setContentPane(this.panelPrincipalCargarPartida); panelPrincipalCargarPartida.updateUI();}
             case MENSAJE -> { }
         }
     }
@@ -324,8 +333,10 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.vistaMenuInicial = new VistaMenuInicial(this.controlador,this);
         VistaIngresarJugador vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
         this.vistaJuego =new VistaJuego(this.controlador,this);
+        VistaCargarPartida vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
 
         this.panelPrincipalMenuInicial= vistaMenuInicial.getPanel();
+        this.panelPrincipalCargarPartida= vistaCargarPartida.getPanel();
         this.panelPrincipalJuego= vistaJuego.getPanel();
         this.panelPrincipalIngresarJugador= vistaIngresarJugador.getPanel();
 
