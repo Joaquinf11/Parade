@@ -5,21 +5,23 @@ import ar.unlu.edu.mvc.exceptions.JuegoException;
 import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.Serializable;
+import java.util.List;
 import java.util.Queue;
 
 public class RondaDescarte extends Ronda implements Serializable {
-    private final Jugador primerJugadorRonda;
-    private int contador;
+    private final int turnosTotales;
+    private int turnosJugados;
 
 
     public RondaDescarte(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo,Juego juego) {
         super(jugadores, carnaval, mazo, juego);
-        this.primerJugadorRonda=jugadores.peek();
-        this.contador=0;
+        this.turnosTotales = 2 * jugadores.size();
+        this.turnosJugados = 0;
     }
 
     @Override
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
+        validarPartidaEnCurso();
         validarTurno(jugador);
         this.jugadorTurno.quitarCarta(cartaElegida);
         juego.notificar(Evento.CARTA_DESCARTADA);
@@ -29,8 +31,10 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     public void finTurno(String jugador) throws JuegoException {
+        validarPartidaEnCurso();
         validarTurno(jugador);
         if (tiroCarta) {
+            this.turnosJugados++;
             this.juego.notificar(Evento.FIN_TURNO);
             if (esFinDeRonda()) {
                 this.juego.finJuego();
@@ -45,22 +49,20 @@ public class RondaDescarte extends Ronda implements Serializable {
         }
     }
 
+    @Override
+    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+        throw new JuegoException("En la ronda de descarte no se agarran cartas del carnaval", TipoException.CARTA_EXCEPTION);
+    }
 
+    private void validarPartidaEnCurso() throws JuegoException {
+        if (esFinDeRonda()) {
+            throw new JuegoException("La partida ya termino", TipoException.CARTA_EXCEPTION);
+        }
+    }
 
     @Override
     public boolean esFinDeRonda(){
-        boolean esPrimerJugador= this.primerJugadorRonda.equals(this.jugadorTurno);
-        if (contador == 2){
-
-            return true;
-        }
-        else if (esPrimerJugador){
-            contador++;
-            return false;
-        }
-        else {
-            return false;
-        }
+        return this.turnosJugados == this.turnosTotales;
     }
 
 }
