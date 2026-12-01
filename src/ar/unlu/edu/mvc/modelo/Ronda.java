@@ -32,7 +32,7 @@ public class Ronda implements Serializable {
         if (this.tiroCarta) {
             throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
         }
-        Carta carta = this.jugadorTurno.elegirCarta(cartaElegida);
+        Carta carta = this.jugadorTurno.sacarCarta(cartaElegida);
         this.juego.notificar(Evento.CARTA_TIRADA);
         this.carnaval.agregarCarta(carta);
         this.juego.notificar(Evento.CARTA_AGREGADA_CARNAVAL);

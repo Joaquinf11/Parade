@@ -41,19 +41,8 @@ public class Jugador implements IJugador, Serializable {
         this.cartasEnMano.add(carta);
     }
 
-    public Carta descartarCarta(int indice) {
-        Carta resultado = this.cartasEnMano.get(indice);
-        this.cartasEnMano.remove(indice);
-        return resultado;
-    }
-
-    public void quitarCarta(int indice) {
-        this.cartasEnMano.remove(indice);
-
-    }
-
-    public Carta elegirCarta(int indice) {
-        return descartarCarta(indice);
+    public Carta sacarCarta(int indice) {
+        return this.cartasEnMano.remove(indice);
     }
 
     public void agregarCartaAlAreaDeJuego(Carta carta) {
