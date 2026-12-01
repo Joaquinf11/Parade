@@ -71,6 +71,11 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     @Override
     public void nuevaPartida() throws RemoteException, JuegoException {
+        this.reiniciarEstado();
+        this.empezarJuego();
+    }
+
+    private void reiniciarEstado() {
         for (Jugador jugador : this.jugadores) {
             jugador.resetNuevoJuego();
         }
@@ -78,7 +83,6 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         this.mazo = new Mazo();
         this.ronda = null;
         this.ganador = null;
-        this.empezarJuego();
     }
 
     @Override
@@ -96,6 +100,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         Jugador jugador = buscarJugador(nombre);
         this.jugadores.remove(jugador);
         removerObservador(o);
+        this.reiniciarEstado();
         this.notificar(Evento.ABANDONO_JUGADOR);
     }
 

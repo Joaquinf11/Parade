@@ -210,7 +210,8 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     @Override
     public void abandonoJugador() {
-        this.ultimoTipoPanel=TipoPanel.MENSAJE;
+        this.vistaJuego.resetPartida();
+        this.ultimoTipoPanel=TipoPanel.MENU_INICIAL;
         this.mostrarMensaje(""" 
                                Un jugador abandono la partida.
                                Debe comenzar una nueva partida desde el Menu
