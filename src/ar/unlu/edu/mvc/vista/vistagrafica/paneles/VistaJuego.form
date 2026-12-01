@@ -142,7 +142,6 @@
             <properties>
               <alignmentX value="0.5"/>
               <opaque value="false"/>
-              <preferredSize width="100" height="70"/>
             </properties>
             <border type="none">
               <color color="-3548923"/>

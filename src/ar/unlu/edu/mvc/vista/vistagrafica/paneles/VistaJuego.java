@@ -275,8 +275,11 @@ public class VistaJuego {
         panelCentral.add(layeredPane);
 
         panelCarnaval.add(panelCentral, BorderLayout.CENTER);
-        panelCarnaval.updateUI();
-        panelVentanaJuego.updateUI();
+        panelCarnaval.invalidate();
+        panelCentro.invalidate();
+        panelVentanaJuego.invalidate();
+        panelVentanaJuego.validate();
+        panelVentanaJuego.repaint();
     }
 
     public void desactivarTodosLosBotones() {
