@@ -1,6 +1,7 @@
 package ar.unlu.edu.mvc.modelo;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class Carta implements Serializable {
     private final int valor;
@@ -30,6 +31,11 @@ public class Carta implements Serializable {
         }
         Carta carta = (Carta) o;
         return this.getColor().equals(carta.getColor()) && this.getValor() == carta.getValor();
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(color, valor);
     }
 
     @Override

@@ -104,6 +104,11 @@ public class Jugador implements IJugador, Serializable {
         return nombre.equals(jugador.nombre);
     }
 
+    @Override
+    public int hashCode() {
+        return nombre.hashCode();
+    }
+
     public List<String> listarCartasDadasVuelta() {
         return this.area.listarCartasDadasVuelta();
     }
