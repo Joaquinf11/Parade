@@ -195,7 +195,9 @@ public class VistaConsola extends JFrame implements IVista {
     public void abandonoJugador() {
         this.mostrarMensaje(""" 
                 Un jugador abandono la partida.
-                Debe comenzar una nueva partida, ingrese comando: nueva partida """);
+                Debe comenzar una nueva partida""");
+        this.mostrarMenuInicial();
+        this.activarEntrada();
     }
 
 
