@@ -237,24 +237,6 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     public void mostrarPanelMensaje(){
         setContentPane(this.panelMensaje);
-
-        panelMensaje.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                super.mouseClicked(e);
-                mostrarUltimoPanel();
-            }
-        });
-        panelMensaje.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                super.keyPressed(e);
-                if (e.getKeyCode() == KeyEvent.VK_ENTER){
-                    mostrarUltimoPanel();
-                }
-            }
-        });
-
         panelMensaje.updateUI();
     }
 
@@ -343,6 +325,18 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.panelMensaje= new JPanel();
         this.panelMensaje.setLayout(new GridBagLayout());
         this.panelMensaje.setVisible(true);
+        this.panelMensaje.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                mostrarUltimoPanel();
+            }
+        });
+        this.panelMensaje.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                    mostrarUltimoPanel();
+            }
+        });
         mostrarMenuInicial();
     }
 
