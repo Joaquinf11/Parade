@@ -4,10 +4,11 @@ import javax.swing.*;
 import java.awt.*;
 
 public class LabelVertical extends JLabel {
+    private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
     public LabelVertical(String text) {
         super(text);
         setFont(new Font("Ravie",Font.PLAIN,16));
-        setForeground(new Color(201,217,5));
+        setForeground(COLOR_AMARILLO);
     }
 
 

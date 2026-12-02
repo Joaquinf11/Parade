@@ -12,6 +12,7 @@ import java.io.IOException;
 
 
 public class CartaButton extends JButton {
+    private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
     private static final int WIDTH_CARNAVAL= 95;
     private static final int HEIGHT_CARNAVAL= 125;
 
@@ -59,7 +60,7 @@ public class CartaButton extends JButton {
         this.setSize(width, height);
         setBorder(BorderFactory.createEmptyBorder(top, left, bottom, right));
         if (tipo.equals(TipoCarta.CARNAVAL) || tipo.equals(TipoCarta.MANO)) {
-            setBorder(BorderFactory.createLineBorder(new Color(201, 217, 5), 3));
+            setBorder(BorderFactory.createLineBorder(COLOR_AMARILLO, 3));
         }
     }
 

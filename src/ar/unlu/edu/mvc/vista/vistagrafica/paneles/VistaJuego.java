@@ -14,6 +14,8 @@ import java.util.Collection;
 import java.util.List;
 
 public class VistaJuego {
+    private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
+    private static final Color COLOR_VIOLETA = new Color(199, 86, 195);
     private final Controlador controlador;
     private final VistaGrafica vista;
 
@@ -505,8 +507,8 @@ public class VistaJuego {
     public void mostrarPuntos(String resultado) {
         JTextArea puntos = new JTextArea(resultado);
         puntos.setFont(new Font("Ravie",Font.PLAIN,20));
-        puntos.setForeground(new Color(201,217,5));
-        puntos.setBackground(new Color(199,86,195));
+        puntos.setForeground(COLOR_AMARILLO);
+        puntos.setBackground(COLOR_VIOLETA);
         puntos.setEditable(false);
         puntos.setAlignmentX(Component.CENTER_ALIGNMENT);
         puntos.setAlignmentY(Component.CENTER_ALIGNMENT);
