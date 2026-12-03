@@ -28,7 +28,7 @@ public class CartaButton extends JButton {
     private static final int WIDTH_ULTIMA_NUMERO=60;
     private static final int HEIGHT_ULTIMA_NUMERO=80;
 
-    ImageIcon imageIcon;
+    private ImageIcon imageIcon;
 
     public CartaButton(String path, TipoCarta tipo)  {
         this.imageIcon= new ImageIcon(path);
@@ -43,8 +43,8 @@ public class CartaButton extends JButton {
             case NUM_AREA_HORIZONTAL_DER -> recortarConRotacion(path, -90,200,56);
             case NUM_AREA_VUELTA_HORIZONTAL_IZQ-> recortarConRotacion(path, 90,675,195);
             case NUM_AREA_VUELTA_HORIZONTAL_DER -> recortarConRotacion(path, -90,675,195);
-            case ULTIMA_AREA_HORIZONTAL_DER-> configurarConRotacion(90);
-            case ULTIMA_AREA_HORIZONTAL_IZQ -> configurarConRotacion(-90);
+            case ULTIMA_AREA_HORIZONTAL_DER, ULTIMA_AREA_VUELTA_HORIZONTAL_DER -> configurarConRotacion(-90);
+            case ULTIMA_AREA_HORIZONTAL_IZQ, ULTIMA_AREA_VUELTA_HORIZONTAL_IZQ -> configurarConRotacion(90);
         }
 
         this.setDisabledIcon(imageIcon);

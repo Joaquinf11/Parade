@@ -118,7 +118,7 @@ public class VistaGrafica extends  JFrame implements IVista {
             @Override
             public void actionPerformed(ActionEvent e) {
                 controlador.nuevaPartida();
-                vistaJuego.resetPartida();
+                vistaJuego.resetPartida();//TODO chequear posible ROOTURA DE PATRON MVC
 
             }
         });
@@ -241,6 +241,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void mostrarPanelMensaje(){
         setContentPane(this.panelMensaje);
         panelMensaje.updateUI();
+        panelMensaje.requestFocusInWindow();
     }
 
     public void mostrarUltimoPanel(){
@@ -328,6 +329,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.panelMensaje= new JPanel();
         this.panelMensaje.setLayout(new GridBagLayout());
         this.panelMensaje.setVisible(true);
+        this.panelMensaje.setFocusable(true);
         this.panelMensaje.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
