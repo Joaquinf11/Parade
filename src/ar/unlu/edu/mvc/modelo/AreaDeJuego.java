@@ -1,9 +1,12 @@
 package ar.unlu.edu.mvc.modelo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
 public class AreaDeJuego implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     private final Map<Color, List<Carta>> cartas;
     private final Map<Color, Integer> cartasBocaAbajo;

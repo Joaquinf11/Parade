@@ -1,11 +1,14 @@
 package ar.unlu.edu.mvc.modelo;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
 public class Jugador implements IJugador, Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private final String nombre;
     private List<Carta> cartasEnMano;
     private AreaDeJuego area;

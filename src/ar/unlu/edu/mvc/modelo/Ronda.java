@@ -3,11 +3,14 @@ package ar.unlu.edu.mvc.modelo;
 import ar.unlu.edu.mvc.exceptions.JuegoException;
 import ar.unlu.edu.mvc.exceptions.TipoException;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Queue;
 
 public class Ronda implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     protected final Carnaval carnaval;
     private final Mazo mazo;

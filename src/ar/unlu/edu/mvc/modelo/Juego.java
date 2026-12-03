@@ -6,11 +6,14 @@ import ar.unlu.edu.mvc.exceptions.JuegoException;
 import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.IOException;
+import java.io.Serial;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.*;
 
 public class Juego extends ObservableRemoto implements Serializable, IJuego {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private final List<Jugador> jugadores;
     private Carnaval carnaval;
     private Mazo mazo;
@@ -98,10 +101,12 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     @Override
     public void sacarJugador(String nombre, IObservadorRemoto o) throws RemoteException {
         Jugador jugador = buscarJugador(nombre);
-        this.jugadores.remove(jugador);
-        removerObservador(o);
-        this.reiniciarEstado();
-        this.notificar(Evento.ABANDONO_JUGADOR);
+        if (jugador != null) {
+            this.jugadores.remove(jugador);
+            removerObservador(o);
+            this.reiniciarEstado();
+            this.notificar(Evento.ABANDONO_JUGADOR);
+        }
     }
 
     public void setUltimaRonda(Queue<Jugador> jugadores) {
@@ -184,7 +189,18 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         agregarCartasEnManoAlArea();
         this.calcularPuntos();
         this.ganador = definirGanador();
+        registrarVictoria(this.ganador);
         this.notificar(Evento.FIN_JUEGO);
+    }
+
+    private void registrarVictoria(Jugador ganador) {
+        ganador.sumarVictoria();
+        this.tablaTop.agregarJugador(ganador);
+        try {
+            new Serializador("TablaTop").persistir(this.tablaTop);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void agregarCartasEnManoAlArea() {
@@ -254,14 +270,6 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
                     jugador_anterior = jugador;
                 }
             }
-        }
-        jugador_anterior.sumarVictoria();
-        tablaTop.agregarJugador(jugador_anterior);
-        Serializador serializador = new Serializador("TablaTop");
-        try {
-            serializador.persistir(this.tablaTop);
-        } catch (IOException e) {
-            e.printStackTrace();
         }
         return jugador_anterior;
     }
