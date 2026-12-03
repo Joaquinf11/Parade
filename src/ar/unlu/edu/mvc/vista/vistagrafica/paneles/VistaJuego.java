@@ -96,9 +96,6 @@ public class VistaJuego {
             @Override
             public void actionPerformed(ActionEvent e) {
                 if(cartaElegidaMano != -1 ){
-                    if (cartasEnMano.size() <= cartaElegidaMano) {
-                        cartasEnMano.get(cartaElegidaMano).setBorderPainted(false);
-                    }
                     controlador.jugarCarta(cartaElegidaMano);
                     cartaElegidaMano = -1;
                 }
@@ -486,17 +483,15 @@ public class VistaJuego {
     public void setOponentes() {
         this.oponentes =this.controlador.listarNombreJugadores();
         this.oponentes.remove(vista.getNombreJugador());
-        int contador= this.oponentes.size();
-        for (String nombre : oponentes){
-            if (nombre2Label.getText().isEmpty() && contador == this.oponentes.size()){
+        for (int i = 0; i < oponentes.size(); i++) {
+            String nombre = oponentes.get(i);
+            if (i == 0) {
                 nombre2Label.setText(nombre);
-                contador--;
             }
-            else if (nombre3Label == null && contador == this.oponentes.size() - 1){
+            else if (i == 1) {
                 nombre3Label= new LabelVertical(nombre);
                 panelNombre3.add(nombre3Label, BorderLayout.EAST);
                 panelJugador3.setVisible(true);
-                contador--;
             }
             else {
                 nombre4Label = new LabelVertical(nombre, -90);
