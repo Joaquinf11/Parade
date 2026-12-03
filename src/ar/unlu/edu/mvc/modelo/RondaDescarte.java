@@ -26,6 +26,7 @@ public class RondaDescarte extends Ronda implements Serializable {
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
         validarPartidaEnCurso();
         validarTurno(jugador);
+        validarCartaElegida(cartaElegida);
         this.jugadorTurno.sacarCarta(cartaElegida);
         juego.notificar(Evento.CARTA_DESCARTADA);
         this.tiroCarta=true;

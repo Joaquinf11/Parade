@@ -35,6 +35,7 @@ public class Ronda implements Serializable {
         if (this.tiroCarta) {
             throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
         }
+        validarCartaElegida(cartaElegida);
         Carta carta = this.jugadorTurno.sacarCarta(cartaElegida);
         this.juego.notificar(Evento.CARTA_TIRADA);
         this.carnaval.agregarCarta(carta);
@@ -106,6 +107,12 @@ public class Ronda implements Serializable {
     protected void validarTurno(String jugador) throws JuegoException {
         if (!this.jugadorTurno.getNombre().equals(jugador)) {
             throw new JuegoException("No es tu turno", TipoException.TURNO_INVALIDO);
+        }
+    }
+
+    protected void validarCartaElegida(int cartaElegida) throws JuegoException {
+        if (cartaElegida < 0 || cartaElegida >= this.jugadorTurno.getCartas().size()) {
+            throw new JuegoException("La carta elegida no existe", TipoException.CARTA_EXCEPTION);
         }
     }
 
