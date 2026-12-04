@@ -115,8 +115,8 @@ public class Controlador implements IControladorRemoto {
 
     public void agregarJugador(String nombre) {
         try {
-            this.jugador = nombre;
             this.juego.agregarJugador(nombre);
+            this.jugador = nombre;
         }catch (RemoteException e) {
             e.printStackTrace();
         }

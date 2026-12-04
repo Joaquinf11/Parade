@@ -21,29 +21,31 @@ public class UltimaRonda extends Ronda implements Serializable {
     @Override
     public void finTurno(String jugador) throws JuegoException {
         validarTurno(jugador);
-        boolean faltanCartasCarnaval=this.carnaval.faltaAgarrarCartas(this.carnaval.getUltimaCarta(), indicesCartasElegidas);
-        if (tiroCarta && !faltanCartasCarnaval) {
-            this.juego.notificar(Evento.FIN_TURNO);
-            if (esFinDeRonda()) {
-                this.jugadores.add(this.jugadorTurno);
-                this.juego.setRondaDescarte(this.jugadores);
-            }
-            else{
-                this.indicesCartasElegidas=null;
-                this.jugadores.add(this.jugadorTurno);
-                this.cambiarTurno();
-            }
-        }else if (faltanCartasCarnaval) {
-            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
-
-        }
-        else{
+        if (!this.tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
         }
-
+        if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
+            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
+        }
+        this.juego.notificar(Evento.FIN_TURNO);
+        if (esFinDeRonda()) {
+            this.jugadores.add(this.jugadorTurno);
+            this.juego.setRondaDescarte(this.jugadores);
+        }
+        else {
+            this.jugadores.add(this.jugadorTurno);
+            this.cambiarTurno();
+        }
     }
+
     @Override
     public boolean esFinDeRonda(){
         return  this.primerJugadorRonda.equals(this.jugadores.peek());
+    }
+
+    @Override
+    public void notificarCarga() {
+        this.juego.notificar(Evento.ULTIMA_RONDA);
+        super.notificarCarga();
     }
 }

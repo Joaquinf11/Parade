@@ -69,4 +69,10 @@ public class RondaDescarte extends Ronda implements Serializable {
         return this.turnosJugados == this.turnosTotales;
     }
 
+    @Override
+    public void notificarCarga() {
+        this.juego.notificar(Evento.RONDA_DESCARTE);
+        super.notificarCarga();
+    }
+
 }

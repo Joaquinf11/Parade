@@ -18,8 +18,7 @@ public class Ronda implements Serializable {
     protected Queue<Jugador> jugadores;
     protected Juego juego;
     protected boolean tiroCarta;
-    protected List<Integer> indicesCartasElegidas = null;
-    private Carta cartaTirada;
+    protected Carta cartaTirada;
 
 
     public Ronda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Juego juego) {
@@ -49,33 +48,11 @@ public class Ronda implements Serializable {
         if (!this.tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval", TipoException.CARTA_EXCEPTION);
         }
-        if (!this.carnaval.puedeAgarrarCarnaval(this.cartaTirada)) {
-            throw new JuegoException("La carta tirada: " + this.cartaTirada.toString() + " tiene mayor valor a la cantidad de cartas que hay en el carnaval", TipoException.CARTA_EXCEPTION);
-        } else if (this.carnaval.agarroCartasSalvadasCarnaval(this.cartaTirada.getValor(), cartasElegidas)) {
-            throw new JuegoException("Elegiste una carta salvada", TipoException.CARTA_EXCEPTION);
-        } else if (this.carnaval.faltaAgarrarCartas(this.cartaTirada, cartasElegidas)) {
-            throw new JuegoException("Podes seleccionar mas cartas del carnaval", TipoException.CARTA_EXCEPTION);
-        } else {
-            List<Carta> cartasCarnaval = this.carnaval.getCartas(cartasElegidas);
-            for (Carta cartaCarnaval : cartasCarnaval) {
-                if (!this.cartaTirada.equalsColor(cartaCarnaval) && cartaCarnaval.getValor() > this.cartaTirada.getValor()) {
-                    throw new JuegoException("La carta elegida: " + cartaCarnaval.toString() + " no se puede agarrar", TipoException.CARTA_EXCEPTION);
-                }
-            }
-        }
-        asginarCartasCarnaval(jugador, cartasElegidas);
-    }
-
-    private void asginarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
-        List<Carta> cartasCarnaval = this.carnaval.getCartas(cartasElegidas);
-        for (Carta cartaCarnaval : cartasCarnaval) {
-            if (this.cartaTirada.equalsColor(cartaCarnaval) || cartaCarnaval.getValor() <= this.cartaTirada.getValor()) {
-                jugadorTurno.agregarCartaAlAreaDeJuego(cartaCarnaval);
-                this.carnaval.sacarCarta(cartaCarnaval);
-            }
+        this.carnaval.validarEleccion(this.cartaTirada, cartasElegidas);
+        for (Carta carta : this.carnaval.sacarCartas(cartasElegidas)) {
+            this.jugadorTurno.agregarCartaAlAreaDeJuego(carta);
         }
         this.juego.notificar(Evento.CARTA_AGREGADA_AREA);
-        this.indicesCartasElegidas = cartasElegidas;
         this.finTurno(jugador);
     }
 
@@ -84,8 +61,7 @@ public class Ronda implements Serializable {
         if (!tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de finalizar tu turno",TipoException.CARTA_EXCEPTION);
         }
-        boolean faltanCartasCarnaval=this.carnaval.faltaAgarrarCartas(this.cartaTirada, indicesCartasElegidas);
-        if (faltanCartasCarnaval) {
+        if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
             throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
         }
         this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
@@ -98,7 +74,6 @@ public class Ronda implements Serializable {
             this.juego.setUltimaRonda(this.jugadores);
         }
         else {
-            this.indicesCartasElegidas=null;
             this.jugadores.add(this.jugadorTurno);
             this.cambiarTurno();
         }
@@ -108,6 +83,20 @@ public class Ronda implements Serializable {
         if (!this.jugadorTurno.getNombre().equals(jugador)) {
             throw new JuegoException("No es tu turno", TipoException.TURNO_INVALIDO);
         }
+    }
+
+    public void setJuego(Juego juego) {
+        this.juego = juego;
+    }
+
+    public void validarPuedeGuardar() throws JuegoException {
+        if (this.tiroCarta) {
+            throw new JuegoException("Solo se puede guardar al comienzo de un turno", TipoException.PARTIDA_INVALIDA);
+        }
+    }
+
+    public void notificarCarga() {
+        this.juego.notificar(Evento.CAMBIO_TURNO);
     }
 
     protected void validarCartaElegida(int cartaElegida) throws JuegoException {
@@ -123,7 +112,7 @@ public class Ronda implements Serializable {
     }
 
     public boolean esFinDeRonda(){
-        return  this.jugadorTurno.getArea().tiene6colores() || !this.mazo.tieneCartas();
+        return  this.jugadorTurno.tiene6colores() || !this.mazo.tieneCartas();
     }
 
     public IJugador getJugadorTurno() {

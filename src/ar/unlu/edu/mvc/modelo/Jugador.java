@@ -36,6 +36,10 @@ public class Jugador implements IJugador, Serializable {
         return this.area;
     }
 
+    public boolean tiene6colores() {
+        return this.area.tiene6colores();
+    }
+
     public int getPuntos() {
         return this.puntos;
     }
