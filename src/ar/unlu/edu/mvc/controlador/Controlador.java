@@ -83,6 +83,9 @@ public class Controlador implements IControladorRemoto {
             case ABANDONO_JUGADOR:
                 this.vista.abandonoJugador();
                 break;
+            case PARTIDA_CARGADA:
+                this.vista.partidaCargada();
+                break;
         }
     }
 
@@ -255,25 +258,24 @@ public class Controlador implements IControladorRemoto {
     }
 
 
-    public void cargarPartida(String nombrePartida,String nombreJugador) {
+    public void cargarPartida(String nombrePartida) {
         try {
-                this.jugador=nombreJugador;
-                this.juego= this.juego.cargarPartida(nombrePartida);
-                this.juego.agregarObservador(this);
-                this.vista.partidaCargada();
-                this.juego.notificarHastaUltimoEvento();
-            } catch (IOException | ClassNotFoundException e) {
-                e.printStackTrace();
-            }
-
+            this.juego.cargarPartida(nombrePartida, this.jugador);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        } catch (JuegoException e) {
+            this.vista.mostrarMensaje(e.getMessage());
+        }
     }
 
-    public void guardarPartida(String nombrePartida)
-    {
+    public void guardarPartida(String nombrePartida) {
         try {
             this.juego.guardarPartida(nombrePartida);
-        } catch (IOException e){
-            e.printStackTrace();
+            this.vista.mostrarMensaje("Partida guardada con exito");
+        } catch (JuegoException e) {
+            this.vista.mostrarMensaje(e.getMessage());
+        } catch (IOException e) {
+            this.vista.mostrarMensaje("No se pudo guardar la partida");
         }
     }
 

@@ -11,16 +11,13 @@ public class VistaCargarPartida {
     private JButton aceptarButton;
     private JTextField ingresarNombrePartida;
     private JLabel labelNombrePartida;
-    private JLabel labelNombreJugador;
-    private JTextField ingresarNombreJugador;
     private JButton volverButton;
 
     public VistaCargarPartida(Controlador controlador,VistaGrafica vistaGrafica) {
         aceptarButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                vistaGrafica.setNombreJugador(ingresarNombreJugador.getText());
-                controlador.cargarPartida(ingresarNombrePartida.getText(),ingresarNombreJugador.getText());
+                controlador.cargarPartida(ingresarNombrePartida.getText());
             }
         });
         volverButton.addActionListener(new ActionListener() {

@@ -164,7 +164,6 @@ public class VistaConsola extends JFrame implements IVista {
 
     @Override
     public void comienzoRondaDescarte() {
-        actionElegirCartas=null;
         mostrarMensaje("Comienza la RONDA DESCARTE");
 
     }
@@ -178,6 +177,7 @@ public class VistaConsola extends JFrame implements IVista {
     public void finDelJuego(String nombreGanador) {
         mostrarPuntos(nombreGanador);
         mostrarMensaje(" Para iniciar una nueva partida ingrese el comando: nueva partida ");
+        activarEntrada();
     }
 
     @Override
@@ -257,7 +257,8 @@ public class VistaConsola extends JFrame implements IVista {
                                                 area oponentes: muestra el area de todos los oponentes
                                                 finalizar turno: en caso de que no puedas agarrar cartas del carnaval ingresa este comando
                                                 mazo: muestra la cantidad de cartas que quedan en el mazo
-                                                tabla: muestra las puntuaciones de todos los jugadores""");
+                                                tabla: muestra las puntuaciones de todos los jugadores
+                                                nueva partida: inicia una nueva partida cuando la actual termino""");
             case COMANDO_INVALIDO ->  mostrarMensaje("El comando es invalido, ingrese comandos para ver los comandos dispobiles");
         }
     }

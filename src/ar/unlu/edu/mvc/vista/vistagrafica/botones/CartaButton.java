@@ -41,8 +41,8 @@ public class CartaButton extends JButton {
             case ULTIMA_AREA_VERTICAL,ULTIMA_AREA_VUELTA_VERTICAL -> configurarBoton(tipo, WIDTH_ULTIMA_NUMERO, HEIGHT_ULTIMA_NUMERO, -1, 0, 0, 0);
             case NUM_AREA_HORIZONTAL_IZQ-> recortarConRotacion(path, 90,200,56);
             case NUM_AREA_HORIZONTAL_DER -> recortarConRotacion(path, -90,200,56);
-            case NUM_AREA_VUELTA_HORIZONTAL_IZQ-> recortarConRotacion(path, 90,675,195);
-            case NUM_AREA_VUELTA_HORIZONTAL_DER -> recortarConRotacion(path, -90,675,195);
+            case NUM_AREA_VUELTA_HORIZONTAL_IZQ-> recortarConRotacion(path, 90,670,195);
+            case NUM_AREA_VUELTA_HORIZONTAL_DER -> recortarConRotacion(path, -90,670,195);
             case ULTIMA_AREA_HORIZONTAL_DER, ULTIMA_AREA_VUELTA_HORIZONTAL_DER -> configurarConRotacion(-90);
             case ULTIMA_AREA_HORIZONTAL_IZQ, ULTIMA_AREA_VUELTA_HORIZONTAL_IZQ -> configurarConRotacion(90);
         }

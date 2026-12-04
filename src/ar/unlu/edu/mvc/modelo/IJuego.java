@@ -37,13 +37,11 @@ public interface IJuego  extends IObservableRemoto, Serializable {
 
     int getCantidadCartasMazo() throws RemoteException;
 
-    IJuego cargarPartida(String nombrePartida) throws  IOException, ClassNotFoundException;
+    void cargarPartida(String nombrePartida, String nombreJugador) throws JuegoException, RemoteException;
 
-    void guardarPartida(String nombrePartida) throws  IOException;
+    void guardarPartida(String nombrePartida) throws JuegoException, IOException;
 
     String getUltimoJugadorAgregado() throws  RemoteException;
-
-    void notificarHastaUltimoEvento() throws RemoteException;
 
     void nuevaPartida() throws RemoteException, JuegoException;
 

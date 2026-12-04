@@ -15,5 +15,6 @@ public enum Evento implements Serializable {
     RONDA_DESCARTE,
     CARTA_DESCARTADA,
     ABANDONO_JUGADOR,
-    FIN_JUEGO
+    FIN_JUEGO,
+    PARTIDA_CARGADA
 }

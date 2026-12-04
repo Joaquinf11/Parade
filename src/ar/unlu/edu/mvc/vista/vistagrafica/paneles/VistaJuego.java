@@ -221,6 +221,7 @@ public class VistaJuego {
 
         int cartaAncho = 95;
         int cartaAlto = 125;
+        int elevacionSeleccion = 10;
         int anchoDisponible =panelCarnaval.getWidth();
         if (anchoDisponible==0 ){
             anchoDisponible = 800;
@@ -242,23 +243,23 @@ public class VistaJuego {
                     int indiceCartaElegida = (int) button.getClientProperty("indice");
                     if (cartasElegidasCarnaval.contains(indiceCartaElegida)){
                         cartasElegidasCarnaval.remove(Integer.valueOf(indiceCartaElegida));
-                        button.setLocation(button.getX(),0);
+                        button.setLocation(button.getX(),elevacionSeleccion);
                         button.setBorderPainted(false);
                     }
                     else {
                         cartasElegidasCarnaval.add(indiceCartaElegida);
-                        button.setLocation(button.getX(),-10);
+                        button.setLocation(button.getX(),0);
                         button.setBorderPainted(true);
                     }
                 }
             });
-            button.setBounds(i * distanciaEntreCartas, 0, cartaAncho, cartaAlto);
+            button.setBounds(i * distanciaEntreCartas, elevacionSeleccion, cartaAncho, cartaAlto);
             this.cartasCarnaval.add(button);
             layeredPane.add(button, Integer.valueOf(i));
         }
 
         int totalWidth = (cartasCarnavalS.size() - 1) * distanciaEntreCartas + cartaAncho;
-        layeredPane.setPreferredSize(new Dimension(totalWidth, cartaAlto));
+        layeredPane.setPreferredSize(new Dimension(totalWidth, cartaAlto + elevacionSeleccion));
 
         panelCarnaval.setLayout(new BorderLayout());
         JPanel panelCentral = new JPanel(new GridBagLayout());
@@ -351,7 +352,7 @@ public class VistaJuego {
     }
 
     private void agregarCartaAlArea(JPanel panelColor, CartaButton carta, String nombre) {
-        if (nombre.equals(nombre4Label.getText())) {
+        if (nombre4Label != null && nombre.equals(nombre4Label.getText())) {
             panelColor.add(carta, 0);
         } else {
             panelColor.add(carta);
@@ -521,12 +522,5 @@ public class VistaJuego {
             actualizarAreaDeJuego(oponente);
         }
         darVueltaCartasDelAreaDeTodos();
-    }
-
-    public void resetPartida() {
-       panelCentro.removeAll();
-       panelMazo.remove(mazoButton);
-       panelEstado.setVisible(false);
-       panelVentanaJuego.updateUI();
     }
 }

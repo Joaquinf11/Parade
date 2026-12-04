@@ -118,8 +118,6 @@ public class VistaGrafica extends  JFrame implements IVista {
             @Override
             public void actionPerformed(ActionEvent e) {
                 controlador.nuevaPartida();
-                vistaJuego.resetPartida();//TODO chequear posible ROOTURA DE PATRON MVC
-
             }
         });
         nuevaPartidaItem.setEnabled(false);
@@ -212,7 +210,6 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     @Override
     public void abandonoJugador() {
-        this.vistaJuego.resetPartida();
         this.ultimoTipoPanel=TipoPanel.MENU_INICIAL;
         this.mostrarMensaje(""" 
                                Un jugador abandono la partida.
@@ -268,6 +265,9 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     public void iniciarJuego()  {
+        nuevaPartidaItem.setEnabled(false);
+        this.vistaJuego = new VistaJuego(this.controlador, this);
+        this.panelPrincipalJuego = vistaJuego.getPanel();
         vistaJuego.iniciarVentanaJuego();
         mostrarVentanaJuego();
     }
@@ -318,12 +318,10 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void iniciar() {
         this.vistaMenuInicial = new VistaMenuInicial(this.controlador,this);
         VistaIngresarJugador vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
-        this.vistaJuego =new VistaJuego(this.controlador,this);
         VistaCargarPartida vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
 
         this.panelPrincipalMenuInicial= vistaMenuInicial.getPanel();
         this.panelPrincipalCargarPartida= vistaCargarPartida.getPanel();
-        this.panelPrincipalJuego= vistaJuego.getPanel();
         this.panelPrincipalIngresarJugador= vistaIngresarJugador.getPanel();
 
         this.panelMensaje= new JPanel();
@@ -387,6 +385,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void finDelJuego(String nombreGanador) {
         nuevaPartidaItem.setEnabled(true);
         this.vistaJuego.finDelJuego();
+        this.vistaJuego.setEstado("FIN DEL JUEGO");
         mostrarPuntos(nombreGanador);
     }
 
