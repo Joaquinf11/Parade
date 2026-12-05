@@ -211,6 +211,7 @@ public class VistaJuego {
     }
 
     public void actualizarCartasCarnaval() {
+        cartasElegidasCarnaval.clear();
         cartasCarnaval.clear();
         panelCarnaval.removeAll();
 
@@ -254,6 +255,7 @@ public class VistaJuego {
                 }
             });
             button.setBounds(i * distanciaEntreCartas, elevacionSeleccion, cartaAncho, cartaAlto);
+            button.setEnabled(analizarCartasButton.isEnabled());
             this.cartasCarnaval.add(button);
             layeredPane.add(button, Integer.valueOf(i));
         }
