@@ -6,6 +6,7 @@ import ar.unlu.edu.mvc.vista.IVista;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import javax.swing.*;
@@ -104,9 +105,9 @@ public class VistaConsola extends JFrame implements IVista {
     private void convertirCartasElegidasAInteger(String entrada) {
         try{
             String[] partes = entrada.split(" ");
-            int[] cartasElegidas = new int[partes.length];
-            for (int i = 0; i < partes.length; i++) {
-                cartasElegidas[i] = Integer.parseInt(partes[i]) - 1;
+            List<Integer> cartasElegidas = new ArrayList<>();
+            for (String parte : partes) {
+                cartasElegidas.add(Integer.parseInt(parte) - 1);
             }
             controlador.analizarCartasCarnaval(cartasElegidas);
         }
@@ -147,13 +148,13 @@ public class VistaConsola extends JFrame implements IVista {
     }
 
     @Override
-    public void mostrarPuntos(String nombreGanadaor) {
+    public void mostrarPuntos(String nombreGanador) {
         List<IJugador> jugadores = this.controlador.listarJugadores();
 
         for (IJugador jugador : jugadores){
             mostrarMensaje(jugador.getNombre() + " tiene " + jugador.getPuntos() + " puntos") ;
         }
-        mostrarMensaje("El ganador es " + nombreGanadaor);
+        mostrarMensaje("El ganador es " + nombreGanador);
     }
 
     @Override
@@ -163,7 +164,6 @@ public class VistaConsola extends JFrame implements IVista {
 
     @Override
     public void comienzoRondaDescarte() {
-        actionElegirCartas=null; //TODO CHEQUEAR
         mostrarMensaje("Comienza la RONDA DESCARTE");
 
     }
@@ -174,9 +174,10 @@ public class VistaConsola extends JFrame implements IVista {
     }
 
     @Override
-    public void finDelJuego(String nombreGanadaor) {
-        mostrarPuntos(nombreGanadaor);
+    public void finDelJuego(String nombreGanador) {
+        mostrarPuntos(nombreGanador);
         mostrarMensaje(" Para iniciar una nueva partida ingrese el comando: nueva partida ");
+        activarEntrada();
     }
 
     @Override
@@ -194,13 +195,11 @@ public class VistaConsola extends JFrame implements IVista {
     public void abandonoJugador() {
         this.mostrarMensaje(""" 
                 Un jugador abandono la partida.
-                Debe comenzar una nueva partida, ingrese comando: nueva partida """);
+                Debe comenzar una nueva partida""");
+        this.mostrarMenuInicial();
+        this.activarEntrada();
     }
 
-    @Override
-    public void actualizarTabla() {
-
-    }
 
     public String menuInicial(){
         return """
@@ -258,7 +257,8 @@ public class VistaConsola extends JFrame implements IVista {
                                                 area oponentes: muestra el area de todos los oponentes
                                                 finalizar turno: en caso de que no puedas agarrar cartas del carnaval ingresa este comando
                                                 mazo: muestra la cantidad de cartas que quedan en el mazo
-                                                tabla: muestra las puntuaciones de todos los jugadores""");
+                                                tabla: muestra las puntuaciones de todos los jugadores
+                                                nueva partida: inicia una nueva partida cuando la actual termino""");
             case COMANDO_INVALIDO ->  mostrarMensaje("El comando es invalido, ingrese comandos para ver los comandos dispobiles");
         }
     }

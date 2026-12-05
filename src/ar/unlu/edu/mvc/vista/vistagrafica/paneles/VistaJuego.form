@@ -9,23 +9,48 @@
     </properties>
     <border type="none"/>
     <children>
-      <grid id="34829" binding="panelJugador1" layout-manager="BorderLayout" hgap="0" vgap="0">
-        <constraints border-constraint="South"/>
+      <grid id="a1f01" layout-manager="BorderLayout" hgap="0" vgap="0">
+        <constraints border-constraint="West"/>
         <properties>
           <opaque value="false"/>
         </properties>
         <border type="none"/>
         <children>
-          <grid id="56ed8" binding="panelCartasMano1" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-            <constraints border-constraint="South"/>
+          <grid id="a1f05" binding="panelEstado" layout-manager="GridBagLayout">
+            <constraints border-constraint="North"/>
             <properties>
-              <maximumSize width="100" height="32767"/>
               <opaque value="false"/>
+              <visible value="false"/>
             </properties>
             <border type="none"/>
-            <children/>
+            <children>
+              <component id="a1f06" class="javax.swing.JLabel" binding="estadoLinea1">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                  <gridbag weightx="0.0" weighty="0.0"/>
+                </constraints>
+                <properties>
+                  <font name="Ravie" size="18"/>
+                  <foreground color="-3548923"/>
+                  <horizontalAlignment value="0"/>
+                  <text value="ULTIMA"/>
+                </properties>
+              </component>
+              <component id="a1f07" class="javax.swing.JLabel" binding="estadoLinea2">
+                <constraints>
+                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                  <gridbag weightx="0.0" weighty="0.0"/>
+                </constraints>
+                <properties>
+                  <font name="Ravie" size="18"/>
+                  <foreground color="-3548923"/>
+                  <horizontalAlignment value="0"/>
+                  <text value="RONDA"/>
+                </properties>
+              </component>
+            </children>
           </grid>
-          <grid id="9b66f" binding="panelArea1" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+          <grid id="d1102" binding="panelJugador4" layout-manager="BorderLayout" hgap="0" vgap="0">
             <constraints border-constraint="Center"/>
             <properties>
               <opaque value="false"/>
@@ -33,48 +58,418 @@
             </properties>
             <border type="none"/>
             <children>
-              <grid id="7719b" binding="panelAmarillo1" layout-manager="GridBagLayout">
-                <constraints/>
+              <grid id="29512" binding="panelArea4" layout-manager="GridBagLayout">
+                <constraints border-constraint="Center"/>
+                <properties>
+                  <opaque value="false"/>
+                </properties>
+                <border type="none"/>
+                <children>
+                  <grid id="6876f" binding="panelAmarillo4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="b5d99" binding="panelVerde4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="24344" binding="panelAzul4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="48732" binding="panelRojo4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="ceb95" binding="panelVioleta4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="2ae" binding="panelNegro4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                    <constraints>
+                      <grid row="5" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                </children>
+              </grid>
+              <grid id="5101f" binding="panelNombre4" layout-manager="BorderLayout" hgap="0" vgap="0">
+                <constraints border-constraint="West"/>
                 <properties>
                   <opaque value="false"/>
                 </properties>
                 <border type="none"/>
                 <children/>
               </grid>
-              <grid id="d052a" binding="panelVerde1" layout-manager="GridBagLayout">
-                <constraints/>
+            </children>
+          </grid>
+          <grid id="df3ec" binding="panelMazo" layout-manager="GridBagLayout">
+            <constraints border-constraint="South"/>
+            <properties>
+              <alignmentX value="0.5"/>
+              <opaque value="false"/>
+            </properties>
+            <border type="none">
+              <color color="-3548923"/>
+            </border>
+            <children>
+              <component id="1eafa" class="javax.swing.JLabel" binding="cantCartasMazo">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                  <gridbag weightx="0.0" weighty="0.0"/>
+                </constraints>
                 <properties>
+                  <font name="Ravie" size="14"/>
+                  <foreground color="-3548923"/>
+                  <horizontalAlignment value="0"/>
+                  <text value=""/>
+                </properties>
+              </component>
+              <component id="83fa9" class="javax.swing.JLabel" binding="mazoLabel">
+                <constraints>
+                  <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                  <gridbag weightx="0.0" weighty="0.0"/>
+                </constraints>
+                <properties>
+                  <font name="Ravie" size="14"/>
+                  <foreground color="-3548923"/>
+                  <horizontalAlignment value="0"/>
+                  <text value="Mazo"/>
+                </properties>
+              </component>
+            </children>
+          </grid>
+        </children>
+      </grid>
+      <grid id="a1f02" layout-manager="BorderLayout" hgap="0" vgap="0">
+        <constraints border-constraint="Center"/>
+        <properties>
+          <opaque value="false"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <grid id="72ad5" binding="panelJugador2" layout-manager="BorderLayout" hgap="0" vgap="0">
+            <constraints border-constraint="North"/>
+            <properties>
+              <opaque value="false"/>
+              <visible value="true"/>
+            </properties>
+            <border type="none"/>
+            <children>
+              <grid id="926ba" binding="panelArea2" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                <constraints border-constraint="South"/>
+                <properties>
+                  <opaque value="false"/>
+                  <visible value="true"/>
+                </properties>
+                <border type="none"/>
+                <children>
+                  <grid id="e09a" binding="panelAmarillo2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="3261a" binding="panelVerde2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="1d3df" binding="panelAzul2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="50679" binding="panelRojo2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="579d3" binding="panelVioleta2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="5c4c1" binding="panelNegro2" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                </children>
+              </grid>
+              <grid id="b0134" binding="panelNombre2" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                <constraints border-constraint="North"/>
+                <properties>
+                  <opaque value="false"/>
+                </properties>
+                <border type="none"/>
+                <children>
+                  <component id="fe69d" class="javax.swing.JLabel" binding="nombre2Label">
+                    <constraints/>
+                    <properties>
+                      <background color="-3713341"/>
+                      <font name="Ravie" size="16"/>
+                      <foreground color="-3548923"/>
+                      <text value=""/>
+                    </properties>
+                  </component>
+                </children>
+              </grid>
+            </children>
+          </grid>
+          <grid id="45d4e" binding="panelCentro" layout-manager="GridBagLayout">
+            <constraints border-constraint="Center"/>
+            <properties>
+              <maximumSize width="2147483647" height="150"/>
+              <opaque value="false"/>
+            </properties>
+            <border type="none"/>
+            <children>
+              <grid id="4892e" binding="panelCarnaval" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                <constraints>
+                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                  <gridbag weightx="0.0" weighty="0.0"/>
+                </constraints>
+                <properties>
+                  <enabled value="false"/>
+                  <focusable value="true"/>
+                  <maximumSize width="32767" height="150"/>
+                  <opaque value="false"/>
+                  <visible value="true"/>
+                </properties>
+                <border type="none"/>
+                <children/>
+              </grid>
+            </children>
+          </grid>
+          <grid id="34829" binding="panelJugador1" layout-manager="BorderLayout" hgap="0" vgap="0">
+            <constraints border-constraint="South"/>
+            <properties>
+              <opaque value="false"/>
+            </properties>
+            <border type="none"/>
+            <children>
+              <grid id="56ed8" binding="panelCartasMano1" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                <constraints border-constraint="South"/>
+                <properties>
+                  <maximumSize width="100" height="32767"/>
                   <opaque value="false"/>
                 </properties>
                 <border type="none"/>
                 <children/>
               </grid>
-              <grid id="445da" binding="panelAzul1" layout-manager="GridBagLayout">
-                <constraints/>
+              <grid id="9b66f" binding="panelArea1" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
+                <constraints border-constraint="Center"/>
                 <properties>
                   <opaque value="false"/>
+                  <visible value="false"/>
                 </properties>
                 <border type="none"/>
-                <children/>
+                <children>
+                  <grid id="7719b" binding="panelAmarillo1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="d052a" binding="panelVerde1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="445da" binding="panelAzul1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="22aa1" binding="panelRojo1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="83ef8" binding="panelVioleta1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="55044" binding="panelNegro1" layout-manager="GridBagLayout">
+                    <constraints/>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                </children>
               </grid>
-              <grid id="22aa1" binding="panelRojo1" layout-manager="GridBagLayout">
-                <constraints/>
+            </children>
+          </grid>
+        </children>
+      </grid>
+      <grid id="a1f04" layout-manager="BorderLayout" hgap="0" vgap="0">
+        <constraints border-constraint="East"/>
+        <properties>
+          <opaque value="false"/>
+        </properties>
+        <border type="none"/>
+        <children>
+          <grid id="76e46" binding="panelJugador3" layout-manager="BorderLayout" hgap="0" vgap="0">
+            <constraints border-constraint="Center"/>
+            <properties>
+              <opaque value="false"/>
+              <visible value="false"/>
+            </properties>
+            <border type="none"/>
+            <children>
+              <grid id="c5fb7" binding="panelArea3" layout-manager="GridBagLayout">
+                <constraints border-constraint="Center"/>
                 <properties>
                   <opaque value="false"/>
+                  <visible value="false"/>
                 </properties>
                 <border type="none"/>
-                <children/>
+                <children>
+                  <grid id="64418" binding="panelAmarillo3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="a8f4a" binding="panelVerde3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="92298" binding="panelAzul3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="7b63f" binding="panelRojo3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="24bbe" binding="panelVioleta3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                  <grid id="6bf4c" binding="panelNegro3" layout-manager="GridBagLayout">
+                    <constraints>
+                      <grid row="5" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
+                      <gridbag weightx="0.0" weighty="0.0"/>
+                    </constraints>
+                    <properties>
+                      <opaque value="false"/>
+                    </properties>
+                    <border type="none"/>
+                    <children/>
+                  </grid>
+                </children>
               </grid>
-              <grid id="83ef8" binding="panelVioleta1" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="55044" binding="panelNegro1" layout-manager="GridBagLayout">
-                <constraints/>
+              <grid id="2d24" binding="panelNombre3" layout-manager="BorderLayout" hgap="0" vgap="0">
+                <constraints border-constraint="East"/>
                 <properties>
                   <opaque value="false"/>
                 </properties>
@@ -84,7 +479,7 @@
             </children>
           </grid>
           <grid id="cf8a6" binding="panelBotones" layout-manager="GridBagLayout">
-            <constraints border-constraint="East"/>
+            <constraints border-constraint="South"/>
             <properties>
               <opaque value="false"/>
             </properties>
@@ -136,345 +531,6 @@
                 </properties>
               </component>
             </children>
-          </grid>
-          <grid id="df3ec" binding="panelMazo" layout-manager="BorderLayout" hgap="0" vgap="0">
-            <constraints border-constraint="West"/>
-            <properties>
-              <alignmentX value="0.5"/>
-              <opaque value="false"/>
-              <preferredSize width="100" height="70"/>
-            </properties>
-            <border type="none">
-              <color color="-3548923"/>
-            </border>
-            <children>
-              <component id="1eafa" class="javax.swing.JLabel" binding="cantCartasMazo">
-                <constraints border-constraint="North"/>
-                <properties>
-                  <font name="Ravie" size="14"/>
-                  <foreground color="-3548923"/>
-                  <horizontalAlignment value="0"/>
-                  <text value=""/>
-                </properties>
-              </component>
-              <component id="83fa9" class="javax.swing.JLabel" binding="mazoLabel">
-                <constraints border-constraint="South"/>
-                <properties>
-                  <font name="Ravie" size="14"/>
-                  <foreground color="-3548923"/>
-                  <horizontalAlignment value="0"/>
-                  <text value="Mazo"/>
-                </properties>
-              </component>
-            </children>
-          </grid>
-        </children>
-      </grid>
-      <grid id="72ad5" binding="panelJugador2" layout-manager="BorderLayout" hgap="0" vgap="0">
-        <constraints border-constraint="North"/>
-        <properties>
-          <opaque value="false"/>
-          <visible value="true"/>
-        </properties>
-        <border type="none"/>
-        <children>
-          <grid id="926ba" binding="panelArea2" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-            <constraints border-constraint="South"/>
-            <properties>
-              <opaque value="false"/>
-              <visible value="true"/>
-            </properties>
-            <border type="none"/>
-            <children>
-              <grid id="e09a" binding="panelAmarillo2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="3261a" binding="panelVerde2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="1d3df" binding="panelAzul2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="50679" binding="panelRojo2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="579d3" binding="panelVioleta2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="5c4c1" binding="panelNegro2" layout-manager="GridBagLayout">
-                <constraints/>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-            </children>
-          </grid>
-          <grid id="b0134" binding="panelNombre2" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-            <constraints border-constraint="North"/>
-            <properties>
-              <opaque value="false"/>
-            </properties>
-            <border type="none"/>
-            <children>
-              <component id="fe69d" class="javax.swing.JLabel" binding="nombre2Label">
-                <constraints/>
-                <properties>
-                  <background color="-3713341"/>
-                  <font name="Ravie" size="16"/>
-                  <foreground color="-3548923"/>
-                  <text value=""/>
-                </properties>
-              </component>
-            </children>
-          </grid>
-          <component id="73cab" class="javax.swing.JLabel" binding="estadoLabel">
-            <constraints border-constraint="West"/>
-            <properties>
-              <background color="-3713341"/>
-              <font name="Ravie" size="18"/>
-              <foreground color="-3548923"/>
-              <text value="ULTIMA RONDA"/>
-              <visible value="false"/>
-            </properties>
-          </component>
-        </children>
-      </grid>
-      <grid id="76e46" binding="panelJugador3" layout-manager="BorderLayout" hgap="0" vgap="0">
-        <constraints border-constraint="East"/>
-        <properties>
-          <opaque value="false"/>
-          <visible value="false"/>
-        </properties>
-        <border type="none"/>
-        <children>
-          <grid id="c5fb7" binding="panelArea3" layout-manager="GridBagLayout">
-            <constraints border-constraint="Center"/>
-            <properties>
-              <opaque value="false"/>
-              <visible value="false"/>
-            </properties>
-            <border type="none"/>
-            <children>
-              <grid id="64418" binding="panelAmarillo3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="a8f4a" binding="panelVerde3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="92298" binding="panelAzul3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="7b63f" binding="panelRojo3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="24bbe" binding="panelVioleta3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="6bf4c" binding="panelNegro3" layout-manager="GridBagLayout">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-            </children>
-          </grid>
-          <grid id="2d24" binding="panelNombre3" layout-manager="BorderLayout" hgap="0" vgap="0">
-            <constraints border-constraint="East"/>
-            <properties>
-              <opaque value="false"/>
-            </properties>
-            <border type="none"/>
-            <children/>
-          </grid>
-        </children>
-      </grid>
-      <grid id="d1102" binding="panelJugador4" layout-manager="BorderLayout" hgap="0" vgap="0">
-        <constraints border-constraint="West"/>
-        <properties>
-          <opaque value="false"/>
-          <visible value="false"/>
-        </properties>
-        <border type="none"/>
-        <children>
-          <grid id="29512" binding="panelArea4" layout-manager="GridBagLayout">
-            <constraints border-constraint="Center"/>
-            <properties>
-              <opaque value="false"/>
-            </properties>
-            <border type="none"/>
-            <children>
-              <grid id="6876f" binding="panelAmarillo4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="b5d99" binding="panelVerde4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="1" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="24344" binding="panelAzul4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="48732" binding="panelRojo4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="3" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="ceb95" binding="panelVioleta4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-              <grid id="2ae" binding="panelNegro4" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-                <constraints>
-                  <grid row="5" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
-                  <gridbag weightx="0.0" weighty="0.0"/>
-                </constraints>
-                <properties>
-                  <opaque value="false"/>
-                </properties>
-                <border type="none"/>
-                <children/>
-              </grid>
-            </children>
-          </grid>
-          <grid id="5101f" binding="panelNombre4" layout-manager="BorderLayout" hgap="0" vgap="0">
-            <constraints border-constraint="West"/>
-            <properties>
-              <opaque value="false"/>
-            </properties>
-            <border type="none"/>
-            <children/>
-          </grid>
-        </children>
-      </grid>
-      <grid id="45d4e" binding="panelCentro" layout-manager="GridBagLayout">
-        <constraints border-constraint="Center"/>
-        <properties>
-          <maximumSize width="2147483647" height="150"/>
-          <opaque value="false"/>
-        </properties>
-        <border type="none"/>
-        <children>
-          <grid id="4892e" binding="panelCarnaval" layout-manager="FlowLayout" hgap="5" vgap="5" flow-align="1">
-            <constraints>
-              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-              <gridbag weightx="0.0" weighty="0.0"/>
-            </constraints>
-            <properties>
-              <enabled value="false"/>
-              <focusable value="true"/>
-              <maximumSize width="32767" height="150"/>
-              <opaque value="false"/>
-              <visible value="true"/>
-            </properties>
-            <border type="none"/>
-            <children/>
           </grid>
         </children>
       </grid>

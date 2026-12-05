@@ -78,13 +78,13 @@ public class Controlador implements IControladorRemoto {
                 this.vista.actualizarCartasEnMano();
                 break;
             case FIN_JUEGO:
-                this.vista.finDelJuego(this.getNombreGanadaor());
+                this.vista.finDelJuego(this.getNombreGanador());
                 break;
             case ABANDONO_JUGADOR:
                 this.vista.abandonoJugador();
                 break;
-            case JUGADOR_AGREGADO_TABLA:
-                this.vista.actualizarTabla();
+            case PARTIDA_CARGADA:
+                this.vista.partidaCargada();
                 break;
         }
     }
@@ -93,16 +93,18 @@ public class Controlador implements IControladorRemoto {
         try {
             return this.juego.getUltimoJugadorAgregado();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
-    private String getNombreGanadaor() {
+    private String getNombreGanador() {
         try {
-            return this.juego.definirGanador().getNombre();
+            return this.juego.getGanador().getNombre();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
     public void iniciar() {
@@ -110,12 +112,13 @@ public class Controlador implements IControladorRemoto {
     }
 
 
+
     public void agregarJugador(String nombre) {
         try {
-            this.jugador = nombre;
             this.juego.agregarJugador(nombre);
+            this.jugador = nombre;
         }catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
@@ -129,15 +132,16 @@ public class Controlador implements IControladorRemoto {
         try {
             return this.juego.getJugadorTurno().getNombre().equals(this.jugador);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return false;
     }
 
     public void empezarPartida(){
         try {
             this.juego.empezarJuego();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
@@ -148,15 +152,17 @@ public class Controlador implements IControladorRemoto {
         try {
             return  this.juego.listarCartasCarnaval();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
     public List<IJugador> listarJugadores() {
         try {
             return this.juego.listarJugadores();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
     public List<String> listarNombreJugadores() {
         List<String> resultado= new ArrayList<>();
@@ -171,8 +177,9 @@ public class Controlador implements IControladorRemoto {
         try {
             return  this.juego.listarCartasEnMano(this.jugador);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
 
@@ -181,26 +188,28 @@ public class Controlador implements IControladorRemoto {
         try {
             return this.juego.getJugadorTurno().getNombre();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
     public void jugarCarta(int cartaMano ){
         try {
-            this.juego.tirarCarta(cartaMano);
+            this.juego.tirarCarta(this.jugador, cartaMano);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
         }
     }
 
-    public void analizarCartasCarnaval(int [] elegidas){
+    public void analizarCartasCarnaval(List<Integer> elegidas){
         try {
-            this.juego.analizarCartasCarnaval(elegidas);
+            this.juego.analizarCartasCarnaval(this.jugador, elegidas);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
@@ -212,16 +221,17 @@ public class Controlador implements IControladorRemoto {
         try {
             return this.juego.listarCartasArea(nombreJugador);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
     public void finalizarTurno() {
         try {
-            this.juego.finalizarTurno();
+            this.juego.finalizarTurno(this.jugador);
         }
         catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
@@ -233,8 +243,9 @@ public class Controlador implements IControladorRemoto {
         try {
             return this.juego.getCantidadCartasMazo();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return 0;
     }
 
 
@@ -242,37 +253,29 @@ public class Controlador implements IControladorRemoto {
         try {
             this.juego.sacarJugador(jugador,this);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
     }
 
-    public String getNombreGanador() {
+
+    public void cargarPartida(String nombrePartida) {
         try {
-            return this.juego.definirGanador().getNombre();
+            this.juego.cargarPartida(nombrePartida, this.jugador);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+        } catch (JuegoException e) {
+            this.vista.mostrarMensaje(e.getMessage());
         }
     }
 
-    public void cargarPartida(String nombrePartida,String nombreJugador) {
-        try {
-                this.jugador=nombreJugador;
-                this.juego= this.juego.cargarPartida(nombrePartida);
-                this.juego.agregarObservador(this);
-                this.vista.partidaCargada();
-                this.juego.notificarHastaUltimoEvento();
-            } catch (IOException | ClassNotFoundException e) {
-                throw new RuntimeException(e);
-            }
-
-    }
-
-    public void guardarPartida(String nombrePartida)
-    {
+    public void guardarPartida(String nombrePartida) {
         try {
             this.juego.guardarPartida(nombrePartida);
-        } catch (IOException e){
-            throw  new RuntimeException(e);
+            this.vista.mostrarMensaje("Partida guardada con exito");
+        } catch (JuegoException e) {
+            this.vista.mostrarMensaje(e.getMessage());
+        } catch (IOException e) {
+            this.vista.mostrarMensaje("No se pudo guardar la partida");
         }
     }
 
@@ -280,7 +283,7 @@ public class Controlador implements IControladorRemoto {
         try {
             this.juego.nuevaPartida();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         } catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
         }
@@ -290,15 +293,17 @@ public class Controlador implements IControladorRemoto {
         try {
              return this.juego.listarCartasAreaDadasVuelta(nombreJugador);
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 
     public List<IJugador> getJugadoresTabla() {
         try {
             return this.juego.getJugadoresTabla();
         } catch (RemoteException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
+        return null;
     }
 }

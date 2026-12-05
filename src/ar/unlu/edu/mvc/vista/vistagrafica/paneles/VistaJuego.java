@@ -14,6 +14,8 @@ import java.util.Collection;
 import java.util.List;
 
 public class VistaJuego {
+    private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
+    private static final Color COLOR_VIOLETA = new Color(199, 86, 195);
     private final Controlador controlador;
     private final VistaGrafica vista;
 
@@ -66,14 +68,17 @@ public class VistaJuego {
     private JPanel panelVioleta3;
     private JPanel panelNegro3;
     private JPanel panelMazo;
+    private CartaButton mazoButton;
 
     private JLabel cantCartasMazo;
     private JLabel mazoLabel;
-    private JLabel estadoLabel;
+    private JPanel panelEstado;
+    private JLabel estadoLinea1;
+    private JLabel estadoLinea2;
     private LabelVertical nombre4Label;
     private final List<CartaButton> cartasCarnaval;
     private  final List<CartaButton> cartasEnMano;
-    private int [] cartasElegidasCarnaval;
+    private List<Integer> cartasElegidasCarnaval;
     private int cartaElegidaMano;
 
     private List<String> oponentes;
@@ -84,18 +89,16 @@ public class VistaJuego {
         this.vista= grafica;
         this.cartasCarnaval= new ArrayList<>();
         this.cartasEnMano= new ArrayList<>();
-        this.cartasElegidasCarnaval= new int[1];
-        this.cartasElegidasCarnaval[0]= -1;
+        this.cartasElegidasCarnaval= new ArrayList<>();
         this.cartaElegidaMano=-1;
 
         tirarCartaButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                if (cartasEnMano.size() <= cartaElegidaMano) {
-                    cartasEnMano.get(cartaElegidaMano).setBorderPainted(false);
+                if(cartaElegidaMano != -1 ){
+                    controlador.jugarCarta(cartaElegidaMano);
+                    cartaElegidaMano = -1;
                 }
-                controlador.jugarCarta(cartaElegidaMano);
-                cartaElegidaMano = -1;
             }
         });
         tirarCartaButton.setEnabled(false);
@@ -121,8 +124,11 @@ public class VistaJuego {
     }
 
     public void iniciarVentanaJuego()  {
-        CartaButton mazoButton = new CartaButton("imagenes/Carta,dorso.jpg", TipoCarta.DORSO_VERTICAL);
-        panelMazo.add(mazoButton,BorderLayout.CENTER);
+        mazoButton = new CartaButton("imagenes/Carta,dorso.jpg", TipoCarta.DORSO_VERTICAL);
+        GridBagConstraints posicionMazo = new GridBagConstraints();
+        posicionMazo.gridx = 0;
+        posicionMazo.gridy = 1;
+        panelMazo.add(mazoButton, posicionMazo);
         setCantCartasMazo(this.controlador.getCantidadCartasMazo());
 
 
@@ -149,13 +155,6 @@ public class VistaJuego {
         panelVioleta3.setLayout(new BoxLayout(panelVioleta3,BoxLayout.X_AXIS));
         panelNegro3.setLayout(new BoxLayout(panelNegro3,BoxLayout.X_AXIS));
 
-        panelArea3.setLayout(new GridLayout(6,1));
-        panelArea3.add(panelAmarillo3,0,0);
-        panelArea3.add(panelVerde3,1,0);
-        panelArea3.add(panelAzul3,2,0);
-        panelArea3.add(panelRojo3,3,0);
-        panelArea3.add(panelVioleta3,4,0);
-        panelArea3.add(panelNegro3,5,0);
 
 
         panelAmarillo4.setLayout(new BoxLayout(panelAmarillo4,BoxLayout.X_AXIS));
@@ -165,13 +164,6 @@ public class VistaJuego {
         panelVioleta4.setLayout(new BoxLayout(panelVioleta4,BoxLayout.X_AXIS));
         panelNegro4.setLayout(new BoxLayout(panelNegro4,BoxLayout.X_AXIS));
 
-        panelArea4.setLayout(new GridLayout(6,1));
-        panelArea4.add(panelAmarillo4,0,0);
-        panelArea4.add(panelVerde4,1,0);
-        panelArea4.add(panelAzul4,2,0);
-        panelArea4.add(panelRojo4,3,0);
-        panelArea4.add(panelVioleta4,4,0);
-        panelArea4.add(panelNegro4,5,0);
 
         setOponentes();
 
@@ -221,7 +213,26 @@ public class VistaJuego {
     public void actualizarCartasCarnaval() {
         cartasCarnaval.clear();
         panelCarnaval.removeAll();
+
+        JLayeredPane layeredPane = new JLayeredPane();
+        layeredPane.setOpaque(false);
+
         List<String> cartasCarnavalS= this.controlador.listarCartasCarnaval();
+
+        int cartaAncho = 95;
+        int cartaAlto = 125;
+        int elevacionSeleccion = 10;
+        int anchoDisponible =panelCarnaval.getWidth();
+        if (anchoDisponible==0 ){
+            anchoDisponible = 800;
+        }
+        int distanciaEntreCartas = cartaAncho;
+        if (!cartasCarnavalS.isEmpty()) {
+            int espacioNecesario = cartasCarnavalS.size() * cartaAncho;
+            if (espacioNecesario > anchoDisponible) {
+                distanciaEntreCartas = (anchoDisponible - cartaAncho) / Math.max(1, (cartasCarnavalS.size() - 1));
+            }
+        }
 
         for(int i = 0;  i < cartasCarnavalS.size(); i++) {
             CartaButton button = new CartaButton("imagenes/cartas/" + cartasCarnavalS.get(i) + ".png", TipoCarta.CARNAVAL);
@@ -229,64 +240,38 @@ public class VistaJuego {
             button.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    if (cartasElegidasCarnaval[0] == - 1) {
-                        cartasElegidasCarnaval[0] = (int) button.getClientProperty("indice");
+                    int indiceCartaElegida = (int) button.getClientProperty("indice");
+                    if (cartasElegidasCarnaval.contains(indiceCartaElegida)){
+                        cartasElegidasCarnaval.remove(Integer.valueOf(indiceCartaElegida));
+                        button.setLocation(button.getX(),elevacionSeleccion);
+                        button.setBorderPainted(false);
+                    }
+                    else {
+                        cartasElegidasCarnaval.add(indiceCartaElegida);
+                        button.setLocation(button.getX(),0);
                         button.setBorderPainted(true);
-                    } else {
-                        int nuevaCarta= (int) button.getClientProperty("indice");
-                        if (arrayTieneLaCarta(nuevaCarta)){
-                            sacarCartaDelArray(nuevaCarta);
-                            button.setBorderPainted(false);
-                        }
-                        else {
-                            agregarCartaAlArray(nuevaCarta);
-                            button.setBorderPainted(true);
-                        }
                     }
                 }
             });
-
+            button.setBounds(i * distanciaEntreCartas, elevacionSeleccion, cartaAncho, cartaAlto);
             this.cartasCarnaval.add(button);
-            this.panelCarnaval.add(button);
+            layeredPane.add(button, Integer.valueOf(i));
         }
-        panelCarnaval.updateUI();
-        panelVentanaJuego.updateUI();
-    }
 
-    private void agregarCartaAlArray(int nuevaCarta) {
-        int[] auxiliar = new int[cartasElegidasCarnaval.length + 1];
-        for (int j = 0; j < cartasElegidasCarnaval.length; j++) {
-            auxiliar[j] = cartasElegidasCarnaval[j];
-        }
-        auxiliar[auxiliar.length - 1] = nuevaCarta;
-        cartasElegidasCarnaval = auxiliar;
-    }
+        int totalWidth = (cartasCarnavalS.size() - 1) * distanciaEntreCartas + cartaAncho;
+        layeredPane.setPreferredSize(new Dimension(totalWidth, cartaAlto + elevacionSeleccion));
 
-    private void sacarCartaDelArray(int nuevaCarta) {
-        if (cartasElegidasCarnaval.length == 1){
-            cartasElegidasCarnaval= new int[1];
-            cartasElegidasCarnaval[0]=-1;
-        }
-        else {
-            int[] auxiliar = new int[cartasElegidasCarnaval.length - 1];
-            int i = 0;
-            for (int carta : this.cartasElegidasCarnaval) {
-                if (carta != nuevaCarta) {
-                    auxiliar[i] = carta;
-                    i++;
-                }
-            }
-            this.cartasElegidasCarnaval = auxiliar;
-        }
-    }
+        panelCarnaval.setLayout(new BorderLayout());
+        JPanel panelCentral = new JPanel(new GridBagLayout());
+        panelCentral.setOpaque(false);
+        panelCentral.add(layeredPane);
 
-    private boolean arrayTieneLaCarta(int nuevaCarta) {
-        for (int carta: this.cartasElegidasCarnaval){
-            if (carta == nuevaCarta){
-                return true;
-            }
-        }
-        return false;
+        panelCarnaval.add(panelCentral, BorderLayout.CENTER);
+        panelCarnaval.invalidate();
+        panelCentro.invalidate();
+        panelVentanaJuego.invalidate();
+        panelVentanaJuego.validate();
+        panelVentanaJuego.repaint();
     }
 
     public void desactivarTodosLosBotones() {
@@ -342,11 +327,13 @@ public class VistaJuego {
                     boolean esUltima = i == cartasPorColor.size() - 1;
                     TipoCarta tipo = getTipoConOrientacion(esUltima,nombre);
                     CartaButton button = new CartaButton("imagenes/cartas/" + cartasPorColor.get(i) + ".png", tipo);
-                    getPanelFromColor(paneles, colores.get(indiceColor)).add(button);
+                    agregarCartaAlArea(getPanelFromColor(paneles, colores.get(indiceColor)), button, nombre);
                 }
                 indiceColor++;
             }
-            updateUIPaneles(paneles);
+            JPanel panelPrincipal = paneles[paneles.length - 1];
+            panelPrincipal.setVisible(true);
+            panelPrincipal.updateUI();
         }
     }
 
@@ -362,6 +349,14 @@ public class VistaJuego {
             return new JPanel[]{panelAmarillo4, panelVerde4, panelRojo4, panelAzul4, panelNegro4, panelVioleta4, panelArea4};
         }
         return null;
+    }
+
+    private void agregarCartaAlArea(JPanel panelColor, CartaButton carta, String nombre) {
+        if (nombre4Label != null && nombre.equals(nombre4Label.getText())) {
+            panelColor.add(carta, 0);
+        } else {
+            panelColor.add(carta);
+        }
     }
 
     private void clearPaneles(JPanel[] paneles) {
@@ -408,12 +403,6 @@ public class VistaJuego {
         return null;
     }
 
-    private void updateUIPaneles(JPanel[] paneles) {
-        JPanel panelPrincipal = paneles[paneles.length - 1];
-        panelPrincipal.setVisible(true);
-        panelPrincipal.updateUI();
-    }
-
     public void darVueltaCartasDelAreaDeTodos(){
         darVueltaCartasDelArea(this.vista.getNombreJugador());
         for(String oponente : oponentes){
@@ -433,7 +422,7 @@ public class VistaJuego {
                boolean esUltima= i == cantidad - 1;
                TipoCarta tipo= getTipoVueltaConOrientacion(esUltima,nombre);
                CartaButton cartaButton= new CartaButton("imagenes/Carta,dorso.jpg",tipo);
-               jpanel.add(cartaButton);
+               agregarCartaAlArea(jpanel, cartaButton, nombre);
            }
            jpanel.updateUI();
        }
@@ -482,30 +471,33 @@ public class VistaJuego {
     }
 
     public void clearCartasElegidas() {
-        cartasElegidasCarnaval= new int[1];
-        cartasElegidasCarnaval[0]=-1;
+        cartasElegidasCarnaval.clear();
     }
 
     public void setEstado(String estado) {
-        this.estadoLabel.setText(estado);
-        this.estadoLabel.setVisible(true);
+        String[] partes = estado.trim().split(" ", 2);
+        this.estadoLinea1.setText(partes[0]);
+        this.estadoLinea2.setText(partes.length > 1 ? partes[1] : "");
+        this.panelEstado.setVisible(true);
     }
 
     public void setOponentes() {
         this.oponentes =this.controlador.listarNombreJugadores();
         this.oponentes.remove(vista.getNombreJugador());
-        int contador= this.oponentes.size();
-        for (String nombre : oponentes){
-            if (nombre2Label.getText().isEmpty() && contador == this.oponentes.size()){
+        for (int i = 0; i < oponentes.size(); i++) {
+            String nombre = oponentes.get(i);
+            if (i == 0) {
                 nombre2Label.setText(nombre);
-                contador--;
             }
-            else if (nombre3Label == null && contador == this.oponentes.size() - 1){
+            else if (i == 1) {
                 nombre3Label= new LabelVertical(nombre);
-                contador--;
+                panelNombre3.add(nombre3Label, BorderLayout.EAST);
+                panelJugador3.setVisible(true);
             }
             else {
-                nombre4Label = new LabelVertical(nombre);
+                nombre4Label = new LabelVertical(nombre, -90);
+                panelNombre4.add(nombre4Label, BorderLayout.WEST);
+                panelJugador4.setVisible(true);
             }
         }
     }
@@ -513,8 +505,8 @@ public class VistaJuego {
     public void mostrarPuntos(String resultado) {
         JTextArea puntos = new JTextArea(resultado);
         puntos.setFont(new Font("Ravie",Font.PLAIN,20));
-        puntos.setForeground(new Color(201,217,5));
-        puntos.setBackground(new Color(199,86,195));
+        puntos.setForeground(COLOR_AMARILLO);
+        puntos.setBackground(COLOR_VIOLETA);
         puntos.setEditable(false);
         puntos.setAlignmentX(Component.CENTER_ALIGNMENT);
         puntos.setAlignmentY(Component.CENTER_ALIGNMENT);
@@ -530,12 +522,5 @@ public class VistaJuego {
             actualizarAreaDeJuego(oponente);
         }
         darVueltaCartasDelAreaDeTodos();
-    }
-
-    public void resetPartida() {
-       panelCentro.removeAll();
-       panelMazo.removeAll();
-       estadoLabel.setVisible(false);
-       panelVentanaJuego.updateUI();
     }
 }

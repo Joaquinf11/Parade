@@ -37,7 +37,7 @@
       </component>
       <component id="89e2e" class="javax.swing.JButton" binding="aceptarButton">
         <constraints>
-          <grid row="4" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
           <gridbag top="10" left="100" bottom="20" right="100" weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
@@ -51,30 +51,19 @@
           <text value="Aceptar"/>
         </properties>
       </component>
-      <component id="e6365" class="javax.swing.JLabel" binding="labelNombreJugador">
+      <component id="c41a7" class="javax.swing.JButton" binding="volverButton">
         <constraints>
-          <grid row="2" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="0" fill="0" indent="0" use-parent-layout="false"/>
-          <gridbag top="10" left="0" bottom="0" right="0" weightx="0.0" weighty="0.0"/>
-        </constraints>
-        <properties>
-          <enabled value="true"/>
-          <font name="Ravie" size="18"/>
-          <foreground color="-3548923"/>
-          <text value="Ingrese el nombre del Jugador"/>
-        </properties>
-      </component>
-      <component id="5417d" class="javax.swing.JTextField" binding="ingresarNombreJugador">
-        <constraints>
-          <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="0" fill="1" indent="0" use-parent-layout="false">
-            <preferred-size width="150" height="-1"/>
-          </grid>
-          <gridbag weightx="0.0" weighty="0.0"/>
+          <grid row="3" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <gridbag top="0" left="100" bottom="20" right="100" weightx="0.0" weighty="0.0"/>
         </constraints>
         <properties>
           <background color="-3548923"/>
-          <editable value="true"/>
-          <font name="Ravie" size="18"/>
+          <font name="Ravie" size="16"/>
           <foreground color="-3713341"/>
+          <margin top="0" left="0" bottom="0" right="0"/>
+          <maximumSize width="40" height="30"/>
+          <preferredSize width="60" height="30"/>
+          <text value="Volver"/>
         </properties>
       </component>
     </children>

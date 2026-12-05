@@ -12,6 +12,8 @@ import java.awt.event.*;
 import java.util.List;
 
 public class VistaGrafica extends  JFrame implements IVista {
+    private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
+    private static final Color COLOR_VIOLETA = new Color(199, 86, 195);
 
     Controlador controlador;
 
@@ -21,6 +23,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     private JPanel panelPrincipalMenuInicial;
     private JPanel panelPrincipalIngresarJugador;
     private JPanel panelPrincipalJuego;
+    private JPanel panelPrincipalCargarPartida;
 
     private String jugador;
     private TipoPanel ultimoTipoPanel;
@@ -35,33 +38,33 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     public VistaGrafica(){
         panelTop = new JPanel();
-        panelTop.setBackground(new Color(199,86,195));
+        panelTop.setBackground(COLOR_VIOLETA);
         panelTop.setLayout(new BoxLayout(panelTop,BoxLayout.Y_AXIS));
 
         panelReglas= new JPanel();
-        panelReglas.setBackground(new Color(199,86,195));
+        panelReglas.setBackground(COLOR_VIOLETA);
         panelReglas.setLayout(new BorderLayout());
 
         reglasText= new JTextArea();
         reglasText.setEditable(false);
 
         reglasText.setFont(new Font("Arial",Font.PLAIN,16));
-        reglasText.setForeground(new Color(201,217,5));
-        reglasText.setBackground(new Color(199,86,195));
+        reglasText.setForeground(COLOR_AMARILLO);
+        reglasText.setBackground(COLOR_VIOLETA);
 
         JScrollPane scrollReglas= new JScrollPane(reglasText);
-        scrollReglas.setBackground(new Color(199,86,195));
+        scrollReglas.setBackground(COLOR_VIOLETA);
         scrollReglas.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         panelReglas.add(scrollReglas,BorderLayout.CENTER);
 
 
         JMenuBar menuBar = new JMenuBar();
-        menuBar.setBackground(new Color(201,217,5));
+        menuBar.setBackground(COLOR_AMARILLO);
         menuBar.setSize(100,30);
 
         volverButton=new JButton("Volver");
-        volverButton.setBackground(new Color(201,217,5));
-        volverButton.setForeground(new Color(199,86,195));
+        volverButton.setBackground(COLOR_AMARILLO);
+        volverButton.setForeground(COLOR_VIOLETA);
         volverButton.setFont(new Font("Ravie",Font.PLAIN,16));
         volverButton.setSize(200,100);
         volverButton.addMouseListener(new MouseAdapter() {
@@ -78,16 +81,16 @@ public class VistaGrafica extends  JFrame implements IVista {
 
         JMenu ayuda= new JMenu("Ayuda");
         JMenuItem reglasItem= new JMenuItem("Reglas");
-        reglasItem.setBackground(new Color(201,217,5));
+        reglasItem.setBackground(COLOR_AMARILLO);
         reglasItem.addActionListener(e -> {mostrarReglas();});
         JMenuItem comoJugarItem= new JMenuItem("Como jugar");
-        comoJugarItem.setBackground(new Color(201,217,5));
+        comoJugarItem.setBackground(COLOR_AMARILLO);
         ayuda.add(reglasItem);
         ayuda.add(comoJugarItem);
 
         JMenu salir= new JMenu("Salir");
         JMenuItem salirItem= new JMenuItem("Salir");
-        salirItem.setBackground(new Color(201,217,5));
+        salirItem.setBackground(COLOR_AMARILLO);
         salirItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -98,7 +101,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         salir.add(salirItem);
 
         JMenuItem guardarItem= new JMenuItem("Guardar partida");
-        guardarItem.setBackground(new Color(201,217,5));
+        guardarItem.setBackground(COLOR_AMARILLO);
         guardarItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -110,13 +113,11 @@ public class VistaGrafica extends  JFrame implements IVista {
         salir.add(guardarItem);
 
         nuevaPartidaItem= new JMenuItem("Nueva Partida");
-        nuevaPartidaItem.setBackground(new Color(201,217,5));
+        nuevaPartidaItem.setBackground(COLOR_AMARILLO);
         nuevaPartidaItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 controlador.nuevaPartida();
-                vistaJuego.resetPartida();
-
             }
         });
         nuevaPartidaItem.setEnabled(false);
@@ -124,6 +125,7 @@ public class VistaGrafica extends  JFrame implements IVista {
 
         JMenu tabla = new JMenu("Ranking");
         JMenuItem ranking = new JMenuItem("Ver tabla");
+        ranking.setBackground(COLOR_AMARILLO);
         ranking.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -167,10 +169,10 @@ public class VistaGrafica extends  JFrame implements IVista {
         tabla.getColumnModel().getColumn(0).setPreferredWidth(300);
         tabla.getColumnModel().getColumn(1).setPreferredWidth(200);
 
-        tabla.setBackground(new Color(199, 86, 195));
-        tabla.setGridColor(new Color(201, 217, 5));
+        tabla.setBackground(COLOR_VIOLETA);
+        tabla.setGridColor(COLOR_AMARILLO);
         tabla.setFont(new Font("Ravie", Font.PLAIN, 26));
-        tabla.setForeground(new Color(201, 217, 5));
+        tabla.setForeground(COLOR_AMARILLO);
         tabla.setRowHeight(50);
 
         // Centrar el contenido de las celdas
@@ -180,8 +182,8 @@ public class VistaGrafica extends  JFrame implements IVista {
 
         tabla.getTableHeader().setFont(new Font("Ravie", Font.BOLD, 30));
         tabla.getTableHeader().setReorderingAllowed(false);
-        tabla.getTableHeader().setBackground(new Color(201, 217, 5));
-        tabla.getTableHeader().setForeground(new Color(199, 86, 195));
+        tabla.getTableHeader().setBackground(COLOR_AMARILLO);
+        tabla.getTableHeader().setForeground(COLOR_VIOLETA);
 
         tabla.setRowSelectionAllowed(false);
         tabla.setColumnSelectionAllowed(false);
@@ -208,22 +210,23 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     @Override
     public void abandonoJugador() {
-        this.ultimoTipoPanel=TipoPanel.MENSAJE;
+        this.ultimoTipoPanel=TipoPanel.MENU_INICIAL;
         this.mostrarMensaje(""" 
                                Un jugador abandono la partida.
                                Debe comenzar una nueva partida desde el Menu
                                """);
     }
 
-    @Override
-    public void actualizarTabla() {
-        this.mostrarTablaRanking();
-    }
-
     public void mostrarIngresarJugador(){
         setContentPane(this.panelPrincipalIngresarJugador);
         panelPrincipalIngresarJugador.updateUI();
         this.ultimoTipoPanel =TipoPanel.INGRESAR_JUGADOR;
+    }
+
+    public void mostrarCargarPartida(){
+        setContentPane(this.panelPrincipalCargarPartida);
+        panelPrincipalCargarPartida.updateUI();
+        this.ultimoTipoPanel = TipoPanel.CARGAR_PARTIDA;
     }
 
     public void mostrarVentanaJuego(){
@@ -234,25 +237,8 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     public void mostrarPanelMensaje(){
         setContentPane(this.panelMensaje);
-
-        panelMensaje.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                super.mouseClicked(e);
-                mostrarUltimoPanel();
-            }
-        });
-        panelMensaje.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                super.keyPressed(e);
-                if (e.getKeyCode() == KeyEvent.VK_ENTER){
-                    mostrarUltimoPanel();
-                }
-            }
-        });
-
         panelMensaje.updateUI();
+        panelMensaje.requestFocusInWindow();
     }
 
     public void mostrarUltimoPanel(){
@@ -260,6 +246,7 @@ public class VistaGrafica extends  JFrame implements IVista {
             case  MENU_INICIAL -> { setContentPane(this.panelPrincipalMenuInicial); panelPrincipalMenuInicial.updateUI();}
             case INGRESAR_JUGADOR -> { setContentPane(this.panelPrincipalIngresarJugador);panelPrincipalIngresarJugador.updateUI();}
             case JUEGO -> { setContentPane(this.panelPrincipalJuego); panelPrincipalJuego.updateUI();}
+            case CARGAR_PARTIDA -> { setContentPane(this.panelPrincipalCargarPartida); panelPrincipalCargarPartida.updateUI();}
             case MENSAJE -> { }
         }
     }
@@ -278,6 +265,9 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     public void iniciarJuego()  {
+        nuevaPartidaItem.setEnabled(false);
+        this.vistaJuego = new VistaJuego(this.controlador, this);
+        this.panelPrincipalJuego = vistaJuego.getPanel();
         vistaJuego.iniciarVentanaJuego();
         mostrarVentanaJuego();
     }
@@ -328,15 +318,28 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void iniciar() {
         this.vistaMenuInicial = new VistaMenuInicial(this.controlador,this);
         VistaIngresarJugador vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
-        this.vistaJuego =new VistaJuego(this.controlador,this);
+        VistaCargarPartida vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
 
         this.panelPrincipalMenuInicial= vistaMenuInicial.getPanel();
-        this.panelPrincipalJuego= vistaJuego.getPanel();
+        this.panelPrincipalCargarPartida= vistaCargarPartida.getPanel();
         this.panelPrincipalIngresarJugador= vistaIngresarJugador.getPanel();
 
         this.panelMensaje= new JPanel();
         this.panelMensaje.setLayout(new GridBagLayout());
         this.panelMensaje.setVisible(true);
+        this.panelMensaje.setFocusable(true);
+        this.panelMensaje.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                mostrarUltimoPanel();
+            }
+        });
+        this.panelMensaje.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                    mostrarUltimoPanel();
+            }
+        });
         mostrarMenuInicial();
     }
 
@@ -350,13 +353,13 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     @Override
-    public void mostrarPuntos(String nombreGanadaor) {
+    public void mostrarPuntos(String nombreGanador) {
         List<IJugador> jugadores= this.controlador.listarJugadores();
         String resultado="";
         for (IJugador jugador : jugadores){
             resultado += jugador.getNombre() + " tiene " + jugador.getPuntos() + "\n";
         }
-        resultado+= "\n\n EL GANADOR ES " + nombreGanadaor;
+        resultado+= "\n\n EL GANADOR ES " + nombreGanador;
         this.vistaJuego.mostrarPuntos(resultado);
     }
 
@@ -379,10 +382,11 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     @Override
-    public void finDelJuego(String nombreGanadaor) {
+    public void finDelJuego(String nombreGanador) {
         nuevaPartidaItem.setEnabled(true);
         this.vistaJuego.finDelJuego();
-        mostrarPuntos(nombreGanadaor);
+        this.vistaJuego.setEstado("FIN DEL JUEGO");
+        mostrarPuntos(nombreGanador);
     }
 
     @Override
@@ -400,8 +404,8 @@ public class VistaGrafica extends  JFrame implements IVista {
         panelMensaje.removeAll();
         JLabel label= new JLabel(mensaje);
         label.setFont(new Font("Ravie",Font.ITALIC,20));
-        label.setForeground(new Color(201,217,5));
-        panelMensaje.setBackground(new Color(199,86,195));
+        label.setForeground(COLOR_AMARILLO);
+        panelMensaje.setBackground(COLOR_VIOLETA);
         panelMensaje.add(label);
     }
 

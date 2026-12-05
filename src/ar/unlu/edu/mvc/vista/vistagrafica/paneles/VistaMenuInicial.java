@@ -44,15 +44,9 @@ public class VistaMenuInicial {
         cargarPartidaButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                mostrarVistaCargarPartida();
+                vistaGrafica.mostrarCargarPartida();
             }
         });
-    }
-
-    private void mostrarVistaCargarPartida() {
-        VistaCargarPartida vistaCargarPartida= new VistaCargarPartida(controlador,this.vistaGrafica);
-        vistaGrafica.setContentPane(vistaCargarPartida.getPanel());
-        vistaCargarPartida.getPanel().updateUI();
     }
 
     public JPanel getPanel(){

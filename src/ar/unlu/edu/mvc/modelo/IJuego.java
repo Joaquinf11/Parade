@@ -21,29 +21,27 @@ public interface IJuego  extends IObservableRemoto, Serializable {
 
     void empezarJuego() throws JuegoException, RemoteException;
 
-    void tirarCarta(int indice) throws JuegoException, RemoteException;
+    void tirarCarta(String jugador, int indice) throws JuegoException, RemoteException;
 
-    void analizarCartasCarnaval(int[] indices) throws JuegoException, RemoteException;
+    void analizarCartasCarnaval(String jugador, List<Integer> indices) throws JuegoException, RemoteException;
 
     List<String> listarCartasCarnaval()throws RemoteException;
 
     List<String> listarCartasEnMano(String nombre)throws RemoteException;
 
-    void finalizarTurno()throws JuegoException, RemoteException;
+    void finalizarTurno(String jugador) throws JuegoException, RemoteException;
 
     Collection<List<String>> listarCartasArea(String nombreJugador) throws RemoteException;
 
-    IJugador definirGanador() throws RemoteException;
+    IJugador getGanador() throws RemoteException;
 
     int getCantidadCartasMazo() throws RemoteException;
 
-    IJuego cargarPartida(String nombrePartida) throws  IOException, ClassNotFoundException;
+    void cargarPartida(String nombrePartida, String nombreJugador) throws JuegoException, RemoteException;
 
-    void guardarPartida(String nombrePartida) throws  IOException;
+    void guardarPartida(String nombrePartida) throws JuegoException, IOException;
 
     String getUltimoJugadorAgregado() throws  RemoteException;
-
-    void notificarHastaUltimoEvento() throws RemoteException;
 
     void nuevaPartida() throws RemoteException, JuegoException;
 
