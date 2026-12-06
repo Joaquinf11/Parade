@@ -32,8 +32,8 @@ public class Jugador implements IJugador, Serializable {
         return this.area.getCantidadDeCartasTotales();
     }
 
-    public AreaDeJuego getArea() {
-        return this.area;
+    public int getCantidadCartasColor(Color color) {
+        return this.area.getCantidadDeCartasPorColor(color);
     }
 
     public boolean tiene6colores() {

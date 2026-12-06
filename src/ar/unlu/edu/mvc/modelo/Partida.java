@@ -121,8 +121,8 @@ public class Partida implements Serializable {
         for (Color color : Color.values()){
             lideres.clear();
             for (Jugador jugador : this.jugadores) {
-                int cartasJugador = jugador.getArea().getCantidadDeCartasPorColor(color);
-                int cartasLider = lider.getArea().getCantidadDeCartasPorColor(color);
+                int cartasJugador = jugador.getCantidadCartasColor(color);
+                int cartasLider = lider.getCantidadCartasColor(color);
                 if (cartasJugador != 0 && !lider.equals(jugador)) {
                     if (cartasJugador > cartasLider) {
                         lider = jugador;
