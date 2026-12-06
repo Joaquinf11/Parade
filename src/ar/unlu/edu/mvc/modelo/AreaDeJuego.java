@@ -51,7 +51,7 @@ public class AreaDeJuego implements Serializable {
         return getCantidadCartasBocaAbajo() + getCantidadCartasBocaArriba();
     }
 
-    public int getCantidadCartasBocaArriba() {
+    private int getCantidadCartasBocaArriba() {
         int total = 0;
 
         for (Map.Entry<Color, List<Carta>> entry : this.cartas.entrySet()) {
@@ -61,7 +61,7 @@ public class AreaDeJuego implements Serializable {
         return total;
     }
 
-    public int getCantidadCartasBocaAbajo() {
+    private int getCantidadCartasBocaAbajo() {
         int total = 0;
 
         for (Map.Entry<Color, Integer> entry : this.cartasBocaAbajo.entrySet()) {
@@ -83,7 +83,7 @@ public class AreaDeJuego implements Serializable {
         }
     }
 
-    public int sumarValorDeCartas() {
+    private int sumarValorDeCartas() {
         int total = 0;
         for (Map.Entry<Color, List<Carta>> entry : this.cartas.entrySet()) {
             for (Carta carta : entry.getValue()) {

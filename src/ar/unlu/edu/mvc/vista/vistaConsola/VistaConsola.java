@@ -147,8 +147,7 @@ public class VistaConsola extends JFrame implements IVista {
         }
     }
 
-    @Override
-    public void mostrarPuntos(String nombreGanador) {
+    private void mostrarPuntos(String nombreGanador) {
         List<IJugador> jugadores = this.controlador.listarJugadores();
 
         for (IJugador jugador : jugadores){

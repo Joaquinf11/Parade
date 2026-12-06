@@ -6,14 +6,10 @@ import ar.unlu.edu.mvc.exceptions.JuegoException;
 import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.IOException;
-import java.io.Serial;
-import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.*;
 
-public class Juego extends ObservableRemoto implements Serializable, IJuego {
-    @Serial
-    private static final long serialVersionUID = 1L;
+public class Juego extends ObservableRemoto implements IJuego {
     private final List<Jugador> jugadores;
     private Partida partida;
     private TablaTop tablaTop;
@@ -234,7 +230,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         return this.partida.getGanador();
     }
 
-    public boolean sePuedeComenzar() throws RemoteException {
+    private boolean sePuedeComenzar() {
         return this.jugadores.size() > 1;
     }
 

@@ -5,12 +5,11 @@ import ar.edu.unlu.rmimvc.observer.IObservadorRemoto;
 import ar.unlu.edu.mvc.exceptions.JuegoException;
 
 import java.io.IOException;
-import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.List;
 import java.util.Collection;
 
-public interface IJuego  extends IObservableRemoto, Serializable {
+public interface IJuego  extends IObservableRemoto {
     IJugador getJugadorTurno() throws RemoteException;
 
     void sacarJugador(String jugador, IObservadorRemoto o)throws RemoteException;

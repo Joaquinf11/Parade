@@ -231,7 +231,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         mostrar(this.vistaJuego);
     }
 
-    public void mostrarPanelMensaje(){
+    private void mostrarPanelMensaje(){
         setContentPane(this.panelMensaje);
         panelMensaje.updateUI();
         panelMensaje.requestFocusInWindow();
@@ -337,8 +337,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         }
     }
 
-    @Override
-    public void mostrarPuntos(String nombreGanador) {
+    private void mostrarPuntos(String nombreGanador) {
         List<IJugador> jugadores= this.controlador.listarJugadores();
         String resultado="";
         for (IJugador jugador : jugadores){
@@ -385,7 +384,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         mostrarPanelMensaje();
     }
 
-    public void setMensaje(String mensaje){
+    private void setMensaje(String mensaje){
         panelMensaje.removeAll();
         JLabel label= new JLabel(mensaje);
         label.setFont(new Font("Ravie",Font.ITALIC,20));
