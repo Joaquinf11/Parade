@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-public class VistaJuego {
+public class VistaJuego implements Pantalla {
     private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
     private static final Color COLOR_VIOLETA = new Color(199, 86, 195);
     private final Controlador controlador;
@@ -119,6 +119,7 @@ public class VistaJuego {
         });
     }
 
+    @Override
     public JPanel getPanel(){
         return this.panelVentanaJuego;
     }

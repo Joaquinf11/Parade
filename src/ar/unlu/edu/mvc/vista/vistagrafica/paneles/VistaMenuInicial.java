@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class VistaMenuInicial {
+public class VistaMenuInicial implements Pantalla {
     protected JPanel panelPrincipal;
     private JLabel lTitulo;
     private JPanel panelCentro;
@@ -49,6 +49,7 @@ public class VistaMenuInicial {
         });
     }
 
+    @Override
     public JPanel getPanel(){
         return this.panelPrincipal;
     }

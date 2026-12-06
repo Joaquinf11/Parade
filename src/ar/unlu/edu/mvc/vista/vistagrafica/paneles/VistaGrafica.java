@@ -19,14 +19,12 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     private  JPanel panelMensaje;
     private VistaMenuInicial vistaMenuInicial;
+    private VistaIngresarJugador vistaIngresarJugador;
+    private VistaCargarPartida vistaCargarPartida;
     private VistaJuego vistaJuego;
-    private JPanel panelPrincipalMenuInicial;
-    private JPanel panelPrincipalIngresarJugador;
-    private JPanel panelPrincipalJuego;
-    private JPanel panelPrincipalCargarPartida;
 
     private String jugador;
-    private TipoPanel ultimoTipoPanel;
+    private Pantalla ultimaPantalla;
     private final JPanel panelReglas;
     private final JTextArea reglasText;
     private final JPanel panelTop;
@@ -202,15 +200,19 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     }
 
+    private void mostrar(Pantalla pantalla) {
+        setContentPane(pantalla.getPanel());
+        pantalla.getPanel().updateUI();
+        this.ultimaPantalla = pantalla;
+    }
+
     public void mostrarMenuInicial(){
-        setContentPane(this.panelPrincipalMenuInicial);
-        panelPrincipalMenuInicial.updateUI();
-        this.ultimoTipoPanel = TipoPanel.MENU_INICIAL;
+        mostrar(this.vistaMenuInicial);
     }
 
     @Override
     public void abandonoJugador() {
-        this.ultimoTipoPanel=TipoPanel.MENU_INICIAL;
+        this.ultimaPantalla = this.vistaMenuInicial;
         this.mostrarMensaje(""" 
                                Un jugador abandono la partida.
                                Debe comenzar una nueva partida desde el Menu
@@ -218,21 +220,15 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     public void mostrarIngresarJugador(){
-        setContentPane(this.panelPrincipalIngresarJugador);
-        panelPrincipalIngresarJugador.updateUI();
-        this.ultimoTipoPanel =TipoPanel.INGRESAR_JUGADOR;
+        mostrar(this.vistaIngresarJugador);
     }
 
     public void mostrarCargarPartida(){
-        setContentPane(this.panelPrincipalCargarPartida);
-        panelPrincipalCargarPartida.updateUI();
-        this.ultimoTipoPanel = TipoPanel.CARGAR_PARTIDA;
+        mostrar(this.vistaCargarPartida);
     }
 
     public void mostrarVentanaJuego(){
-        setContentPane(this.panelPrincipalJuego);
-        panelPrincipalJuego.updateUI();
-        this.ultimoTipoPanel =TipoPanel.JUEGO;
+        mostrar(this.vistaJuego);
     }
 
     public void mostrarPanelMensaje(){
@@ -242,13 +238,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     }
 
     public void mostrarUltimoPanel(){
-        switch (ultimoTipoPanel){
-            case  MENU_INICIAL -> { setContentPane(this.panelPrincipalMenuInicial); panelPrincipalMenuInicial.updateUI();}
-            case INGRESAR_JUGADOR -> { setContentPane(this.panelPrincipalIngresarJugador);panelPrincipalIngresarJugador.updateUI();}
-            case JUEGO -> { setContentPane(this.panelPrincipalJuego); panelPrincipalJuego.updateUI();}
-            case CARGAR_PARTIDA -> { setContentPane(this.panelPrincipalCargarPartida); panelPrincipalCargarPartida.updateUI();}
-            case MENSAJE -> { }
-        }
+        mostrar(this.ultimaPantalla);
     }
 
     public void setNombreJugador(String nombre){
@@ -267,7 +257,6 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void iniciarJuego()  {
         nuevaPartidaItem.setEnabled(false);
         this.vistaJuego = new VistaJuego(this.controlador, this);
-        this.panelPrincipalJuego = vistaJuego.getPanel();
         vistaJuego.iniciarVentanaJuego();
         mostrarVentanaJuego();
     }
@@ -317,12 +306,8 @@ public class VistaGrafica extends  JFrame implements IVista {
     @Override
     public void iniciar() {
         this.vistaMenuInicial = new VistaMenuInicial(this.controlador,this);
-        VistaIngresarJugador vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
-        VistaCargarPartida vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
-
-        this.panelPrincipalMenuInicial= vistaMenuInicial.getPanel();
-        this.panelPrincipalCargarPartida= vistaCargarPartida.getPanel();
-        this.panelPrincipalIngresarJugador= vistaIngresarJugador.getPanel();
+        this.vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
+        this.vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
 
         this.panelMensaje= new JPanel();
         this.panelMensaje.setLayout(new GridBagLayout());
@@ -347,7 +332,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     public void jugadorAgregado(String nombre) {
         if (nombre.equals(this.jugador)){
             mostrarMensaje("Jugador agregado con exito");
-            this.ultimoTipoPanel = TipoPanel.MENU_INICIAL;
+            this.ultimaPantalla = this.vistaMenuInicial;
             this.vistaMenuInicial.setAgregarJugador(false);
         }
     }

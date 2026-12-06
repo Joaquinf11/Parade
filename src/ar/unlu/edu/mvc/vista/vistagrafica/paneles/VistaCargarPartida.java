@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class VistaCargarPartida {
+public class VistaCargarPartida implements Pantalla {
     private JPanel panelPrincipal;
     private JButton aceptarButton;
     private JTextField ingresarNombrePartida;
@@ -28,6 +28,7 @@ public class VistaCargarPartida {
         });
     }
 
+    @Override
     public JPanel getPanel() {
         return this.panelPrincipal;
     }

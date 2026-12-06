@@ -5,7 +5,7 @@ import ar.unlu.edu.mvc.controlador.Controlador;
 import javax.swing.*;
 import java.awt.event.*;
 
-public class VistaIngresarJugador {
+public class VistaIngresarJugador implements Pantalla {
     protected JPanel panelIngresarJugador;
     private JLabel lTitulo;
     private JTextField nombre;
@@ -41,6 +41,7 @@ public class VistaIngresarJugador {
         });
     }
 
+    @Override
     public JPanel getPanel(){
         return this.panelIngresarJugador;
     }
