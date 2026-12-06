@@ -18,7 +18,7 @@ public class Ronda implements Serializable {
     protected Queue<Jugador> jugadores;
     protected Partida partida;
     protected boolean tiroCarta;
-    protected Carta cartaTirada;
+    private Carta cartaTirada;
 
 
     public Ronda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Partida partida) {
@@ -58,25 +58,32 @@ public class Ronda implements Serializable {
 
     public void finTurno(String jugador) throws JuegoException {
         validarTurno(jugador);
-        if (!tiroCarta) {
-            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno",TipoException.CARTA_EXCEPTION);
+        if (!this.tiroCarta) {
+            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
         }
         if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
-            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
         }
-        this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
+        agarrarCartaMazo();
         this.partida.notificar(Evento.FIN_TURNO);
-        if (!this.mazo.tieneCartas()){
-            partida.notificar(Evento.MAZO_SIN_CARTAS);
+        boolean terminoRonda = esFinDeRonda();
+        this.jugadores.add(this.jugadorTurno);
+        if (terminoRonda) {
+            pasarASiguienteRonda();
+        } else {
+            cambiarTurno();
         }
-        if (esFinDeRonda()){
-            this.jugadores.add(this.jugadorTurno);
-            this.partida.setUltimaRonda(this.jugadores);
+    }
+
+    protected void agarrarCartaMazo() {
+        this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
+        if (!this.mazo.tieneCartas()) {
+            this.partida.notificar(Evento.MAZO_SIN_CARTAS);
         }
-        else {
-            this.jugadores.add(this.jugadorTurno);
-            this.cambiarTurno();
-        }
+    }
+
+    protected void pasarASiguienteRonda() {
+        this.partida.setUltimaRonda(this.jugadores);
     }
 
     protected void validarTurno(String jugador) throws JuegoException {
