@@ -16,16 +16,16 @@ public class Ronda implements Serializable {
     private final Mazo mazo;
     protected Jugador jugadorTurno;
     protected Queue<Jugador> jugadores;
-    protected Juego juego;
+    protected Partida partida;
     protected boolean tiroCarta;
     protected Carta cartaTirada;
 
 
-    public Ronda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Juego juego) {
+    public Ronda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Partida partida) {
         this.jugadores = jugadores;
         this.carnaval = carnaval;
         this.mazo = mazo;
-        this.juego = juego;
+        this.partida = partida;
         this.tiroCarta = false;
     }
 
@@ -36,9 +36,9 @@ public class Ronda implements Serializable {
         }
         validarCartaElegida(cartaElegida);
         Carta carta = this.jugadorTurno.sacarCarta(cartaElegida);
-        this.juego.notificar(Evento.CARTA_TIRADA);
+        this.partida.notificar(Evento.CARTA_TIRADA);
         this.carnaval.agregarCarta(carta);
-        this.juego.notificar(Evento.CARTA_AGREGADA_CARNAVAL);
+        this.partida.notificar(Evento.CARTA_AGREGADA_CARNAVAL);
         this.tiroCarta = true;
         this.cartaTirada = carta;
     }
@@ -52,7 +52,7 @@ public class Ronda implements Serializable {
         for (Carta carta : this.carnaval.sacarCartas(cartasElegidas)) {
             this.jugadorTurno.agregarCartaAlAreaDeJuego(carta);
         }
-        this.juego.notificar(Evento.CARTA_AGREGADA_AREA);
+        this.partida.notificar(Evento.CARTA_AGREGADA_AREA);
         this.finTurno(jugador);
     }
 
@@ -65,13 +65,13 @@ public class Ronda implements Serializable {
             throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno",TipoException.CARTA_EXCEPTION);
         }
         this.jugadorTurno.agarrarCarta(this.mazo.sacarCarta());
-        this.juego.notificar(Evento.FIN_TURNO);
+        this.partida.notificar(Evento.FIN_TURNO);
         if (!this.mazo.tieneCartas()){
-            juego.notificar(Evento.MAZO_SIN_CARTAS);
+            partida.notificar(Evento.MAZO_SIN_CARTAS);
         }
         if (esFinDeRonda()){
             this.jugadores.add(this.jugadorTurno);
-            this.juego.setUltimaRonda(this.jugadores);
+            this.partida.setUltimaRonda(this.jugadores);
         }
         else {
             this.jugadores.add(this.jugadorTurno);
@@ -85,18 +85,12 @@ public class Ronda implements Serializable {
         }
     }
 
-    public void setJuego(Juego juego) {
-        this.juego = juego;
-    }
-
-    public void validarPuedeGuardar() throws JuegoException {
-        if (this.tiroCarta) {
-            throw new JuegoException("Solo se puede guardar al comienzo de un turno", TipoException.PARTIDA_INVALIDA);
-        }
+    public boolean estaAlComienzoDelTurno() {
+        return !this.tiroCarta;
     }
 
     public void notificarCarga() {
-        this.juego.notificar(Evento.CAMBIO_TURNO);
+        this.partida.notificar(Evento.CAMBIO_TURNO);
     }
 
     protected void validarCartaElegida(int cartaElegida) throws JuegoException {
@@ -108,7 +102,7 @@ public class Ronda implements Serializable {
     protected void cambiarTurno() {
         this.jugadorTurno = this.jugadores.remove();
         this.tiroCarta = false;
-        this.juego.notificar(Evento.CAMBIO_TURNO);
+        this.partida.notificar(Evento.CAMBIO_TURNO);
     }
 
     public boolean esFinDeRonda(){

@@ -19,7 +19,7 @@ public interface IJuego  extends IObservableRemoto, Serializable {
 
     List<IJugador> listarJugadores() throws RemoteException;
 
-    void empezarJuego() throws JuegoException, RemoteException;
+    void empezarPartida() throws JuegoException, RemoteException;
 
     void tirarCarta(String jugador, int indice) throws JuegoException, RemoteException;
 

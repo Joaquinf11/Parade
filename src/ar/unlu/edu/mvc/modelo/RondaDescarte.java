@@ -16,8 +16,8 @@ public class RondaDescarte extends Ronda implements Serializable {
     private int turnosJugados;
 
 
-    public RondaDescarte(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo,Juego juego) {
-        super(jugadores, carnaval, mazo, juego);
+    public RondaDescarte(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Partida partida) {
+        super(jugadores, carnaval, mazo, partida);
         this.turnosTotales = 2 * jugadores.size();
         this.turnosJugados = 0;
     }
@@ -28,7 +28,7 @@ public class RondaDescarte extends Ronda implements Serializable {
         validarTurno(jugador);
         validarCartaElegida(cartaElegida);
         this.jugadorTurno.sacarCarta(cartaElegida);
-        juego.notificar(Evento.CARTA_DESCARTADA);
+        partida.notificar(Evento.CARTA_DESCARTADA);
         this.tiroCarta=true;
         this.finTurno(jugador);
     }
@@ -39,9 +39,9 @@ public class RondaDescarte extends Ronda implements Serializable {
         validarTurno(jugador);
         if (tiroCarta) {
             this.turnosJugados++;
-            this.juego.notificar(Evento.FIN_TURNO);
+            this.partida.notificar(Evento.FIN_TURNO);
             if (esFinDeRonda()) {
-                this.juego.finJuego();
+                this.partida.finPartida();
             }
             else{
                 this.jugadores.add(this.jugadorTurno);
@@ -71,7 +71,7 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     public void notificarCarga() {
-        this.juego.notificar(Evento.RONDA_DESCARTE);
+        this.partida.notificar(Evento.RONDA_DESCARTE);
         super.notificarCarga();
     }
 

@@ -15,17 +15,13 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     @Serial
     private static final long serialVersionUID = 1L;
     private final List<Jugador> jugadores;
-    private Carnaval carnaval;
-    private Mazo mazo;
-    private Ronda ronda;
+    private Partida partida;
     private TablaTop tablaTop;
-    private Jugador ganador;
     private transient int vistasConectadas;
 
     public Juego() {
         this.jugadores = new LinkedList<>();
-        this.carnaval = new Carnaval();
-        this.mazo = new Mazo();
+        this.partida = new Partida(this.jugadores, this);
         this.tablaTop = cargarTablaTop();
     }
 
@@ -61,7 +57,7 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     @Override
     public int getCantidadCartasMazo() {
-        return this.mazo.getCantidadCartas();
+        return this.partida.getCantidadCartasMazo();
     }
 
     @Override
@@ -73,40 +69,37 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
             throw new JuegoException("Primero tenes que agregar tu jugador", TipoException.JUGADOR_INVALIDO);
         }
         validarTodasLasVistasTienenJugador();
-        Juego guardado = recuperarPartida(nombrePartida);
-        validarPartidaGuardada(guardado);
+        Partida guardada = recuperarPartida(nombrePartida);
+        validarPartidaGuardada(guardada);
         this.jugadores.clear();
-        this.jugadores.addAll(guardado.jugadores);
-        this.carnaval = guardado.carnaval;
-        this.mazo = guardado.mazo;
-        this.ronda = guardado.ronda;
-        this.ronda.setJuego(this);
-        this.ganador = null;
+        this.jugadores.addAll(guardada.getJugadores());
+        this.partida = guardada;
+        this.partida.setJuego(this);
         this.notificar(Evento.PARTIDA_CARGADA);
-        this.ronda.notificarCarga();
+        this.partida.notificarCarga();
     }
 
-    private Juego recuperarPartida(String nombrePartida) throws JuegoException {
+    private Partida recuperarPartida(String nombrePartida) throws JuegoException {
         Object recuperado;
         try {
             recuperado = new Serializador(nombrePartida).recuperar();
         } catch (IOException | ClassNotFoundException e) {
             throw new JuegoException("No se pudo cargar la partida", TipoException.PARTIDA_INVALIDA);
         }
-        if (!(recuperado instanceof Juego)) {
+        if (!(recuperado instanceof Partida)) {
             throw new JuegoException("No existe una partida con ese nombre", TipoException.PARTIDA_INVALIDA);
         }
-        return (Juego) recuperado;
+        return (Partida) recuperado;
     }
 
-    private void validarPartidaGuardada(Juego guardado) throws JuegoException {
-        if (!guardado.hayPartidaEnCurso()) {
+    private void validarPartidaGuardada(Partida guardada) throws JuegoException {
+        if (!guardada.estaEnCurso()) {
             throw new JuegoException("La partida guardada ya termino", TipoException.PARTIDA_INVALIDA);
         }
-        if (guardado.jugadores.size() != this.jugadores.size()) {
+        if (guardada.getJugadores().size() != this.jugadores.size()) {
             throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada", TipoException.PARTIDA_INVALIDA);
         }
-        for (Jugador jugador : guardado.jugadores) {
+        for (Jugador jugador : guardada.getJugadores()) {
             if (buscarJugador(jugador.getNombre()) == null) {
                 throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada", TipoException.PARTIDA_INVALIDA);
             }
@@ -121,8 +114,10 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         if (nombrePartida == null || nombrePartida.isBlank()) {
             throw new JuegoException("Debe ingresar un nombre para guardar la partida", TipoException.PARTIDA_INVALIDA);
         }
-        this.ronda.validarPuedeGuardar();
-        new Serializador(nombrePartida).persistir(this);
+        if (!this.partida.estaAlComienzoDelTurno()) {
+            throw new JuegoException("Solo se puede guardar al comienzo de un turno", TipoException.PARTIDA_INVALIDA);
+        }
+        new Serializador(nombrePartida).persistir(this.partida);
     }
 
     @Override
@@ -134,17 +129,14 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     public void nuevaPartida() throws RemoteException, JuegoException {
         validarPuedeComenzar();
         this.reiniciarEstado();
-        this.empezarJuego();
+        this.empezarPartida();
     }
 
     private void reiniciarEstado() {
         for (Jugador jugador : this.jugadores) {
             jugador.resetNuevoJuego();
         }
-        this.carnaval = new Carnaval();
-        this.mazo = new Mazo();
-        this.ronda = null;
-        this.ganador = null;
+        this.partida = new Partida(this.jugadores, this);
     }
 
     @Override
@@ -166,19 +158,6 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
             this.reiniciarEstado();
             this.notificar(Evento.ABANDONO_JUGADOR);
         }
-    }
-
-    public void setUltimaRonda(Queue<Jugador> jugadores) {
-
-        this.notificar(Evento.ULTIMA_RONDA);
-        this.ronda = new UltimaRonda(jugadores, this.carnaval, this.mazo, this);
-        this.ronda.cambiarTurno();
-    }
-
-    public void setRondaDescarte(Queue<Jugador> jugadores) {
-        this.notificar(Evento.RONDA_DESCARTE);
-        this.ronda = new RondaDescarte(new LinkedList<>(this.jugadores), this.carnaval, this.mazo, this);
-        this.ronda.cambiarTurno();
     }
 
     private Jugador buscarJugador(String nombre) {
@@ -205,25 +184,10 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         }
     }
 
-    private void repartirCartas() {
-        for (int i = 1; i <= 6; i++) {
-            this.carnaval.agregarCarta(this.mazo.sacarCarta());
-        }
-
-        for (int i = 1; i <= 5; i++) {
-            for (Jugador jugador : this.jugadores) {
-                jugador.agarrarCarta(this.mazo.sacarCarta());
-            }
-        }
-    }
-
     @Override
-    public void empezarJuego() throws JuegoException, RemoteException {
+    public void empezarPartida() throws JuegoException, RemoteException {
         validarPuedeComenzar();
-        this.repartirCartas();
-        this.ronda = new Ronda(new LinkedList<>(this.jugadores), this.carnaval, this.mazo, this);
-        this.notificar(Evento.JUEGO_COMENZADO);
-        this.ronda.cambiarTurno();
+        this.partida.iniciar();
     }
 
     private void validarPuedeComenzar() throws JuegoException, RemoteException {
@@ -237,33 +201,25 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
     }
 
     private boolean hayPartidaEnCurso() {
-        return this.ronda != null && this.ganador == null;
+        return this.partida.estaEnCurso();
     }
 
     @Override
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException, RemoteException {
-        this.ronda.tirarCarta(jugador, cartaElegida);
+        this.partida.tirarCarta(jugador, cartaElegida);
     }
 
     @Override
     public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
-        this.ronda.analizarCartasCarnaval(jugador, cartasElegidas);
+        this.partida.analizarCartasCarnaval(jugador, cartasElegidas);
     }
 
     @Override
     public void finalizarTurno(String jugador) throws JuegoException, RemoteException {
-        this.ronda.finTurno(jugador);
+        this.partida.finalizarTurno(jugador);
     }
 
-    public void finJuego() {
-        agregarCartasEnManoAlArea();
-        this.calcularPuntos();
-        this.ganador = definirGanador();
-        registrarVictoria(this.ganador);
-        this.notificar(Evento.FIN_JUEGO);
-    }
-
-    private void registrarVictoria(Jugador ganador) {
+    public void registrarVictoria(Jugador ganador) {
         ganador.sumarVictoria();
         this.tablaTop.agregarJugador(ganador);
         try {
@@ -273,80 +229,9 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
         }
     }
 
-    private void agregarCartasEnManoAlArea() {
-        for (Jugador jugador : this.jugadores) {
-            List<Carta> cartas = jugador.sacarCartasEnMano();
-            this.notificar(Evento.CARTA_DESCARTADA);
-            for (Carta carta : cartas) {
-                jugador.agregarCartaAlAreaDeJuego(carta);
-            }
-            this.notificar(Evento.CARTA_AGREGADA_AREA);
-        }
-    }
-
-    private void calcularPuntos() {
-        evaluarAreaDeJuego();
-        for (Jugador jugador : this.jugadores) {
-            jugador.sumarPuntos();
-        }
-    }
-
-    private void evaluarAreaDeJuego() {
-        Jugador lider = this.jugadores.getFirst();
-        List<Jugador> lideres = new ArrayList<>();
-        for (Color color : Color.values()){
-            lideres.clear();
-            for (Jugador jugador : this.jugadores) {
-                int cartasJugador = jugador.getArea().getCantidadDeCartasPorColor(color);
-                int cartasLider = lider.getArea().getCantidadDeCartasPorColor(color);
-                if (cartasJugador != 0 && !lider.equals(jugador)) {
-                    if (cartasJugador > cartasLider) {
-                        lider = jugador;
-                        lideres.clear();
-                        lideres.add(jugador);
-                    } else if (cartasJugador == cartasLider) {
-                        if (!lideres.contains(lider)) {
-                            lideres.add(lider);
-                        }
-                        lideres.add(jugador);
-                    }
-                } else if (cartasLider != 0 && lideres.isEmpty()) {
-                    lideres.add(lider);
-                }
-            }
-
-            for (Jugador jugador : lideres) {
-                jugador.ponerCartasBocaAbajo(color);
-            }
-        }
-    }
-
-    Jugador definirGanador() {
-        List<Jugador> jugadoresConMenosPuntos = new ArrayList<>();
-        Jugador jugador_anterior = this.jugadores.getFirst();
-        for (Jugador jugador : this.jugadores) {
-            if (jugador.getPuntos() > jugador_anterior.getPuntos()) {
-                jugador_anterior = jugador;
-                jugadoresConMenosPuntos.clear();
-                jugadoresConMenosPuntos.add(jugador_anterior);
-            } else if (jugador.getPuntos() == jugador_anterior.getPuntos()) {
-                jugadoresConMenosPuntos.add(jugador);
-            }
-        }
-        if (jugadoresConMenosPuntos.size() > 1) {
-            jugador_anterior = jugadoresConMenosPuntos.removeFirst();
-            for (Jugador jugador : jugadoresConMenosPuntos) {
-                if (jugador.getCantidadCartasEnArea() < jugador_anterior.getCantidadCartasEnArea()) {
-                    jugador_anterior = jugador;
-                }
-            }
-        }
-        return jugador_anterior;
-    }
-
     @Override
     public IJugador getGanador() throws RemoteException {
-        return this.ganador;
+        return this.partida.getGanador();
     }
 
     public boolean sePuedeComenzar() throws RemoteException {
@@ -374,13 +259,13 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     @Override
     public IJugador getJugadorTurno() throws RemoteException {
-        return this.ronda.getJugadorTurno();
+        return this.partida.getJugadorTurno();
     }
 
     @Override
     public List<String> listarCartasCarnaval() throws RemoteException {
         List<String> resultado = new ArrayList<>();
-        for (Carta carta : this.carnaval.getCartas()) {
+        for (Carta carta : this.partida.getCartasCarnaval()) {
             resultado.add(carta.toString());
         }
         return resultado;
@@ -406,5 +291,9 @@ public class Juego extends ObservableRemoto implements Serializable, IJuego {
 
     public List<Jugador> getJugadores() {
         return this.jugadores;
+    }
+
+    Partida getPartida() {
+        return this.partida;
     }
 }

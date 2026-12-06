@@ -12,8 +12,8 @@ public class UltimaRonda extends Ronda implements Serializable {
     private static final long serialVersionUID = 1L;
     private final Jugador primerJugadorRonda;
 
-    public UltimaRonda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Juego juego){
-        super(jugadores,carnaval,mazo,juego);
+    public UltimaRonda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Partida partida){
+        super(jugadores,carnaval,mazo,partida);
         this.primerJugadorRonda=this.jugadores.peek();
     }
 
@@ -27,10 +27,10 @@ public class UltimaRonda extends Ronda implements Serializable {
         if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
             throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
         }
-        this.juego.notificar(Evento.FIN_TURNO);
+        this.partida.notificar(Evento.FIN_TURNO);
         if (esFinDeRonda()) {
             this.jugadores.add(this.jugadorTurno);
-            this.juego.setRondaDescarte(this.jugadores);
+            this.partida.setRondaDescarte(this.jugadores);
         }
         else {
             this.jugadores.add(this.jugadorTurno);
@@ -45,7 +45,7 @@ public class UltimaRonda extends Ronda implements Serializable {
 
     @Override
     public void notificarCarga() {
-        this.juego.notificar(Evento.ULTIMA_RONDA);
+        this.partida.notificar(Evento.ULTIMA_RONDA);
         super.notificarCarga();
     }
 }

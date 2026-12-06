@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public enum Evento implements Serializable {
     JUGADOR_AGREGADO,
-    JUEGO_COMENZADO,
+    PARTIDA_COMENZADA,
     CAMBIO_TURNO,
     CARTA_TIRADA,
     CARTA_AGREGADA_CARNAVAL,
@@ -15,6 +15,6 @@ public enum Evento implements Serializable {
     RONDA_DESCARTE,
     CARTA_DESCARTADA,
     ABANDONO_JUGADOR,
-    FIN_JUEGO,
+    FIN_PARTIDA,
     PARTIDA_CARGADA
 }

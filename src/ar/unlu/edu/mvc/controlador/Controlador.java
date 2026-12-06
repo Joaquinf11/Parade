@@ -38,7 +38,7 @@ public class Controlador implements IControladorRemoto {
             case JUGADOR_AGREGADO:
                     this.vista.jugadorAgregado(getUltimoJugadorAgregado());
                  break;
-            case JUEGO_COMENZADO:
+            case PARTIDA_COMENZADA:
                 this.vista.iniciarJuego();
                 break;
             case CAMBIO_TURNO:
@@ -77,7 +77,7 @@ public class Controlador implements IControladorRemoto {
             case CARTA_DESCARTADA:
                 this.vista.actualizarCartasEnMano();
                 break;
-            case FIN_JUEGO:
+            case FIN_PARTIDA:
                 this.vista.finDelJuego(this.getNombreGanador());
                 break;
             case ABANDONO_JUGADOR:
@@ -139,7 +139,7 @@ public class Controlador implements IControladorRemoto {
 
     public void empezarPartida(){
         try {
-            this.juego.empezarJuego();
+            this.juego.empezarPartida();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
