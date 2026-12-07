@@ -196,22 +196,31 @@ public class Juego extends ObservableRemoto implements IJuego {
         validarTodasLasVistasTienenJugador();
     }
 
+    private void validarPartidaEnCurso() throws JuegoException {
+        if (!hayPartidaEnCurso()) {
+            throw new JuegoException("No hay una partida en curso", TipoException.PARTIDA_INVALIDA);
+        }
+    }
+
     private boolean hayPartidaEnCurso() {
         return this.partida.estaEnCurso();
     }
 
     @Override
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException, RemoteException {
+        validarPartidaEnCurso();
         this.partida.tirarCarta(jugador, cartaElegida);
     }
 
     @Override
     public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
+        validarPartidaEnCurso();
         this.partida.analizarCartasCarnaval(jugador, cartasElegidas);
     }
 
     @Override
     public void finalizarTurno(String jugador) throws JuegoException, RemoteException {
+        validarPartidaEnCurso();
         this.partida.finalizarTurno(jugador);
     }
 

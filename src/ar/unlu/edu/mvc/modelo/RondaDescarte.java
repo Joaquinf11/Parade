@@ -24,44 +24,32 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
-        validarPartidaEnCurso();
         validarTurno(jugador);
         validarCartaElegida(cartaElegida);
         this.jugadorTurno.sacarCarta(cartaElegida);
         partida.notificar(Evento.CARTA_DESCARTADA);
-        this.tiroCarta=true;
+        this.tiroCarta = true;
+        this.turnosJugados++;
         this.finTurno(jugador);
     }
 
     @Override
-    public void finTurno(String jugador) throws JuegoException {
-        validarPartidaEnCurso();
-        validarTurno(jugador);
-        if (tiroCarta) {
-            this.turnosJugados++;
-            this.partida.notificar(Evento.FIN_TURNO);
-            if (esFinDeRonda()) {
-                this.partida.finPartida();
-            }
-            else{
-                this.jugadores.add(this.jugadorTurno);
-                this.cambiarTurno();
-            }
-        }
-        else {
-            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
-        }
+    protected void validarFinTurno() throws JuegoException {
+        validarTiroCarta();
+    }
+
+    @Override
+    protected void agarrarCartaMazo() {
+    }
+
+    @Override
+    protected void pasarASiguienteRonda() {
+        this.partida.finPartida();
     }
 
     @Override
     public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
         throw new JuegoException("En la ronda de descarte no se agarran cartas del carnaval", TipoException.CARTA_EXCEPTION);
-    }
-
-    private void validarPartidaEnCurso() throws JuegoException {
-        if (esFinDeRonda()) {
-            throw new JuegoException("La partida ya termino", TipoException.CARTA_EXCEPTION);
-        }
     }
 
     @Override

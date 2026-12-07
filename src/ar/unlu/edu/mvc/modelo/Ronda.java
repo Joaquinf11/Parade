@@ -58,20 +58,27 @@ public class Ronda implements Serializable {
 
     public void finTurno(String jugador) throws JuegoException {
         validarTurno(jugador);
-        if (!this.tiroCarta) {
-            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
-        }
-        if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
-            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
-        }
+        validarFinTurno();
         agarrarCartaMazo();
         this.partida.notificar(Evento.FIN_TURNO);
-        boolean terminoRonda = esFinDeRonda();
         this.jugadores.add(this.jugadorTurno);
-        if (terminoRonda) {
+        if (esFinDeRonda()) {
             pasarASiguienteRonda();
         } else {
             cambiarTurno();
+        }
+    }
+
+    protected void validarFinTurno() throws JuegoException {
+        validarTiroCarta();
+        if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
+            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
+        }
+    }
+
+    protected void validarTiroCarta() throws JuegoException {
+        if (!this.tiroCarta) {
+            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
         }
     }
 

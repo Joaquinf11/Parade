@@ -85,7 +85,7 @@ public class Partida implements Serializable {
 
     public void setRondaDescarte(Queue<Jugador> jugadores) {
         this.notificar(Evento.RONDA_DESCARTE);
-        this.ronda = new RondaDescarte(new LinkedList<>(this.jugadores), this.carnaval, this.mazo, this);
+        this.ronda = new RondaDescarte(jugadores, this.carnaval, this.mazo, this);
         this.ronda.cambiarTurno();
     }
 
