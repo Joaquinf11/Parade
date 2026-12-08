@@ -11,7 +11,7 @@ public class UltimaRonda extends Ronda implements Serializable {
 
     public UltimaRonda(Queue<Jugador> jugadores, Carnaval carnaval, Mazo mazo, Partida partida){
         super(jugadores,carnaval,mazo,partida);
-        this.primerJugadorRonda=this.jugadores.peek();
+        this.primerJugadorRonda = getJugadores().peek();
     }
 
 
@@ -21,17 +21,17 @@ public class UltimaRonda extends Ronda implements Serializable {
 
     @Override
     protected void pasarASiguienteRonda() {
-        this.partida.setRondaDescarte(this.jugadores);
+        getPartida().setRondaDescarte(getJugadores());
     }
 
     @Override
     public boolean esFinDeRonda(){
-        return  this.primerJugadorRonda.equals(this.jugadores.peek());
+        return this.primerJugadorRonda.equals(getJugadores().peek());
     }
 
     @Override
     public void notificarCarga() {
-        this.partida.notificar(Evento.ULTIMA_RONDA);
+        getPartida().notificar(Evento.ULTIMA_RONDA);
         super.notificarCarga();
     }
 }

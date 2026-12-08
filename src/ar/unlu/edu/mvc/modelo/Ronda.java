@@ -12,12 +12,12 @@ public class Ronda implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    protected final Carnaval carnaval;
+    private final Carnaval carnaval;
     private final Mazo mazo;
-    protected Jugador jugadorTurno;
-    protected Queue<Jugador> jugadores;
-    protected Partida partida;
-    protected boolean tiroCarta;
+    private Jugador jugadorTurno;
+    private Queue<Jugador> jugadores;
+    private Partida partida;
+    private boolean tiroCarta;
     private Carta cartaTirada;
 
 
@@ -35,7 +35,7 @@ public class Ronda implements Serializable {
             throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
         }
         validarCartaElegida(cartaElegida);
-        Carta carta = this.jugadorTurno.sacarCarta(cartaElegida);
+        Carta carta = sacarCartaJugadorTurno(cartaElegida);
         this.partida.notificar(Evento.CARTA_TIRADA);
         this.carnaval.agregarCarta(carta);
         this.partida.notificar(Evento.CARTA_AGREGADA_CARNAVAL);
@@ -125,6 +125,22 @@ public class Ronda implements Serializable {
 
     public IJugador getJugadorTurno() {
         return this.jugadorTurno;
+    }
+
+    protected Carta sacarCartaJugadorTurno(int cartaElegida) {
+        return this.jugadorTurno.sacarCarta(cartaElegida);
+    }
+
+    protected Queue<Jugador> getJugadores() {
+        return this.jugadores;
+    }
+
+    protected Partida getPartida() {
+        return this.partida;
+    }
+
+    protected void setTiroCarta(boolean tiroCarta) {
+        this.tiroCarta = tiroCarta;
     }
 
 }

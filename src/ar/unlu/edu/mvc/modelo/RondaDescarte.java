@@ -26,9 +26,9 @@ public class RondaDescarte extends Ronda implements Serializable {
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
         validarTurno(jugador);
         validarCartaElegida(cartaElegida);
-        this.jugadorTurno.sacarCarta(cartaElegida);
-        partida.notificar(Evento.CARTA_DESCARTADA);
-        this.tiroCarta = true;
+        sacarCartaJugadorTurno(cartaElegida);
+        getPartida().notificar(Evento.CARTA_DESCARTADA);
+        setTiroCarta(true);
         this.turnosJugados++;
         this.finTurno(jugador);
     }
@@ -44,7 +44,7 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     protected void pasarASiguienteRonda() {
-        this.partida.finPartida();
+        getPartida().finPartida();
     }
 
     @Override
@@ -59,7 +59,7 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     public void notificarCarga() {
-        this.partida.notificar(Evento.RONDA_DESCARTE);
+        getPartida().notificar(Evento.RONDA_DESCARTE);
         super.notificarCarga();
     }
 
