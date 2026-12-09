@@ -58,7 +58,7 @@ public class Juego extends ObservableRemoto implements IJuego {
 
     @Override
     public void cargarPartida(String nombrePartida, String nombreJugador) throws JuegoException, RemoteException {
-        if (hayPartidaEnCurso()) {
+        if (this.partida.estaEnCurso()) {
             throw new JuegoException("Ya hay una partida en curso", TipoException.PARTIDA_EN_CURSO);
         }
         if (buscarJugador(nombreJugador) == null) {
@@ -104,7 +104,7 @@ public class Juego extends ObservableRemoto implements IJuego {
 
     @Override
     public void guardarPartida(String nombrePartida) throws JuegoException, IOException {
-        if (!hayPartidaEnCurso()) {
+        if (!this.partida.estaEnCurso()) {
             throw new JuegoException("No hay una partida en curso para guardar", TipoException.PARTIDA_INVALIDA);
         }
         if (nombrePartida == null || nombrePartida.isBlank()) {
@@ -187,7 +187,7 @@ public class Juego extends ObservableRemoto implements IJuego {
     }
 
     private void validarPuedeComenzar() throws JuegoException, RemoteException {
-        if (hayPartidaEnCurso()) {
+        if (this.partida.estaEnCurso()) {
             throw new JuegoException("Ya hay una partida en curso", TipoException.PARTIDA_EN_CURSO);
         }
         if (!sePuedeComenzar()) {
@@ -197,13 +197,9 @@ public class Juego extends ObservableRemoto implements IJuego {
     }
 
     private void validarPartidaEnCurso() throws JuegoException {
-        if (!hayPartidaEnCurso()) {
+        if (!this.partida.estaEnCurso()) {
             throw new JuegoException("No hay una partida en curso", TipoException.PARTIDA_INVALIDA);
         }
-    }
-
-    private boolean hayPartidaEnCurso() {
-        return this.partida.estaEnCurso();
     }
 
     @Override
@@ -213,9 +209,9 @@ public class Juego extends ObservableRemoto implements IJuego {
     }
 
     @Override
-    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
+    public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
         validarPartidaEnCurso();
-        this.partida.analizarCartasCarnaval(jugador, cartasElegidas);
+        this.partida.agarrarCartasCarnaval(jugador, cartasElegidas);
     }
 
     @Override
