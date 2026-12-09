@@ -205,9 +205,9 @@ public class Controlador implements IControladorRemoto {
         }
     }
 
-    public void analizarCartasCarnaval(List<Integer> elegidas){
+    public void agarrarCartasCarnaval(List<Integer> elegidas){
         try {
-            this.juego.analizarCartasCarnaval(this.jugador, elegidas);
+            this.juego.agarrarCartasCarnaval(this.jugador, elegidas);
         } catch (RemoteException e) {
             e.printStackTrace();
         }

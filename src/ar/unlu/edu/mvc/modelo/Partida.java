@@ -69,8 +69,8 @@ public class Partida implements Serializable {
         this.ronda.tirarCarta(jugador, cartaElegida);
     }
 
-    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
-        this.ronda.analizarCartasCarnaval(jugador, cartasElegidas);
+    public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+        this.ronda.agarrarCartasCarnaval(jugador, cartasElegidas);
     }
 
     public void finalizarTurno(String jugador) throws JuegoException {
@@ -99,11 +99,8 @@ public class Partida implements Serializable {
 
     private void agregarCartasEnManoAlArea() {
         for (Jugador jugador : this.jugadores) {
-            List<Carta> cartas = jugador.sacarCartasEnMano();
+            jugador.agregarCartasEnManoAlArea();
             this.notificar(Evento.CARTA_DESCARTADA);
-            for (Carta carta : cartas) {
-                jugador.agregarCartaAlAreaDeJuego(carta);
-            }
             this.notificar(Evento.CARTA_AGREGADA_AREA);
         }
     }

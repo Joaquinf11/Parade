@@ -48,7 +48,7 @@ public class RondaDescarte extends Ronda implements Serializable {
     }
 
     @Override
-    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+    public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
         throw new JuegoException("En la ronda de descarte no se agarran cartas del carnaval", TipoException.CARTA_EXCEPTION);
     }
 

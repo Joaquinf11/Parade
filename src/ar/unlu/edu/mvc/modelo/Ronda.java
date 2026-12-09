@@ -43,13 +43,14 @@ public class Ronda implements Serializable {
         this.cartaTirada = carta;
     }
 
-    public void analizarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+    public void agarrarCartasCarnaval(String jugador, List<Integer> indiceCartasElegidas) throws JuegoException {
         validarTurno(jugador);
         if (!this.tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval", TipoException.CARTA_EXCEPTION);
         }
-        this.carnaval.validarEleccion(this.cartaTirada, cartasElegidas);
-        for (Carta carta : this.carnaval.sacarCartas(cartasElegidas)) {
+        this.carnaval.validarEleccion(this.cartaTirada, indiceCartasElegidas);
+        List<Carta> cartasElegidas = this.carnaval.sacarCartas(indiceCartasElegidas);
+        for (Carta carta : cartasElegidas) {
             this.jugadorTurno.agregarCartaAlAreaDeJuego(carta);
         }
         this.partida.notificar(Evento.CARTA_AGREGADA_AREA);

@@ -69,10 +69,11 @@ public class Jugador implements IJugador, Serializable {
         return this.area.getTodasLasCartas();
     }
 
-    public List<Carta> sacarCartasEnMano() {
-        List<Carta> cartas = new ArrayList<>(cartasEnMano);
+    public void agregarCartasEnManoAlArea() {
+        for (Carta carta : this.cartasEnMano) {
+            this.area.agregarCarta(carta);
+        }
         this.cartasEnMano.clear();
-        return cartas;
     }
 
     public void resetNuevoJuego() {

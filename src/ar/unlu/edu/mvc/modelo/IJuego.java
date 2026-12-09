@@ -22,7 +22,7 @@ public interface IJuego  extends IObservableRemoto {
 
     void tirarCarta(String jugador, int indice) throws JuegoException, RemoteException;
 
-    void analizarCartasCarnaval(String jugador, List<Integer> indices) throws JuegoException, RemoteException;
+    void agarrarCartasCarnaval(String jugador, List<Integer> indices) throws JuegoException, RemoteException;
 
     List<String> listarCartasCarnaval()throws RemoteException;
 
