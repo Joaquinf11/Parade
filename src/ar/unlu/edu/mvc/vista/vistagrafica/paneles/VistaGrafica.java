@@ -14,6 +14,8 @@ import java.util.List;
 public class VistaGrafica extends  JFrame implements IVista {
     private static final Color COLOR_AMARILLO = new Color(201, 217, 5);
     private static final Color COLOR_VIOLETA = new Color(199, 86, 195);
+    private static final Color COLOR_FONDO_REGLAS = new Color(43, 16, 48);
+    private static final Color COLOR_TEXTO_REGLAS = new Color(255, 244, 214);
 
     Controlador controlador;
 
@@ -25,8 +27,8 @@ public class VistaGrafica extends  JFrame implements IVista {
 
     private String jugador;
     private Pantalla ultimaPantalla;
-    private final JPanel panelReglas;
-    private final JTextArea reglasText;
+    private final JPanel panelAyuda;
+    private final JTextArea ayudaText;
     private final JPanel panelTop;
 
 
@@ -39,21 +41,27 @@ public class VistaGrafica extends  JFrame implements IVista {
         panelTop.setBackground(COLOR_VIOLETA);
         panelTop.setLayout(new BoxLayout(panelTop,BoxLayout.Y_AXIS));
 
-        panelReglas= new JPanel();
-        panelReglas.setBackground(COLOR_VIOLETA);
-        panelReglas.setLayout(new BorderLayout());
+        panelAyuda = new JPanel();
+        panelAyuda.setBackground(COLOR_FONDO_REGLAS);
+        panelAyuda.setLayout(new BorderLayout());
 
-        reglasText= new JTextArea();
-        reglasText.setEditable(false);
+        ayudaText = new JTextArea();
+        ayudaText.setEditable(false);
 
-        reglasText.setFont(new Font("Arial",Font.PLAIN,16));
-        reglasText.setForeground(COLOR_AMARILLO);
-        reglasText.setBackground(COLOR_VIOLETA);
+        ayudaText.setFont(new Font("Arial",Font.PLAIN,18));
+        ayudaText.setForeground(COLOR_TEXTO_REGLAS);
+        ayudaText.setBackground(COLOR_FONDO_REGLAS);
+        ayudaText.setLineWrap(true);
+        ayudaText.setWrapStyleWord(true);
+        ayudaText.setTabSize(4);
+        ayudaText.setMargin(new Insets(24, 60, 24, 60));
 
-        JScrollPane scrollReglas= new JScrollPane(reglasText);
-        scrollReglas.setBackground(COLOR_VIOLETA);
-        scrollReglas.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        panelReglas.add(scrollReglas,BorderLayout.CENTER);
+        JScrollPane scrollAyuda= new JScrollPane(ayudaText);
+        scrollAyuda.setBackground(COLOR_FONDO_REGLAS);
+        scrollAyuda.getViewport().setBackground(COLOR_FONDO_REGLAS);
+        scrollAyuda.setBorder(BorderFactory.createEmptyBorder());
+        scrollAyuda.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        panelAyuda.add(scrollAyuda,BorderLayout.CENTER);
 
 
         JMenuBar menuBar = new JMenuBar();
@@ -75,7 +83,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         JPanel panelVolver= new JPanel(new GridBagLayout());
         panelVolver.setOpaque(false);
         panelVolver.add(volverButton);
-        panelReglas.add(panelVolver, BorderLayout.SOUTH);
+        panelAyuda.add(panelVolver, BorderLayout.SOUTH);
 
         JMenu ayuda= new JMenu("Ayuda");
         JMenuItem reglasItem= new JMenuItem("Reglas");
@@ -83,6 +91,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         reglasItem.addActionListener(e -> {mostrarReglas();});
         JMenuItem comoJugarItem= new JMenuItem("Como jugar");
         comoJugarItem.setBackground(COLOR_AMARILLO);
+        comoJugarItem.addActionListener(e -> mostrarComoJugar());
         ayuda.add(reglasItem);
         ayuda.add(comoJugarItem);
 
@@ -397,8 +406,43 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.controlador.removeJugador(this.jugador);
     }
 
+    private void mostrarComoJugar() {
+        mostrarPanelAyuda("""
+                ANTES DE EMPEZAR
+                Agregar Jugador: escribí tu nombre y apretá Aceptar o Enter. Si hacés click en el campo, se borra lo escrito.
+                Nuevo Juego: arranca la partida cuando ya se agregaron todos los jugadores.
+                Cargar Partida: escribí el nombre de una partida guardada y apretá Aceptar. Volver te lleva al menú.
+                Salir: cierra tu ventana y saca a tu jugador.
+
+                LA MESA
+                Abajo están tu mano y tu área de juego. Los oponentes se ubican arriba y a los costados, cada uno con su área.
+                En el centro está el carnaval y a su lado el mazo, con la cantidad de cartas que quedan.
+                Arriba a la izquierda aparece el estado de la partida, por ejemplo ULTIMA RONDA.
+                Los botones sólo se habilitan cuando es tu turno.
+
+                TU TURNO, PASO A PASO
+                1. Hacé click en una carta de tu mano: se marca con un borde amarillo. Si hacés click otra vez, se desmarca.
+                2. Apretá "Tirar carta". La carta va al final del carnaval.
+                3. Si tenés que levantar cartas del carnaval, hacé click en cada una (sube al elegirla y baja si la volvés a tocar) y apretá "Agarrar cartas".
+                4. Si no hay nada para levantar, apretá "Finalizar turno".
+                Si la jugada no es válida, aparece un mensaje que explica por qué y podés corregirla.
+
+                RONDA DESCARTE
+                El carnaval desaparece. En tu turno elegí una carta de la mano y apretá "Tirar carta" para descartarla.
+
+                MENSAJES
+                Los avisos (por ejemplo "Es el turno de...") ocupan toda la ventana. Hacé click o apretá cualquier tecla para volver.
+
+                MENU DE ARRIBA
+                Ayuda: las reglas del juego y esta guía.
+                Ranking > Ver tabla: las victorias de cada jugador.
+                Salir > Guardar partida: sólo al comienzo de tu turno, antes de tirar.
+                Salir > Nueva Partida: se habilita cuando termina la partida.
+                Salir > Salir: abandona la partida. Los demás jugadores vuelven al menú.""");
+    }
+
     private void mostrarReglas() {
-        reglasText.setText("""
+        mostrarPanelAyuda("""
                 OBJETIVO DEL JUEGO
                 Los jugadores deberán jugar sus cartas de la mano mientras intentan no quedarse cartas del carnaval, pues estas representan puntos negativos.
                 Se reparten 5 a cada jugador. Luego se ponen 6 cartas más en el centro de la mesa que representan el carnaval.\
@@ -438,7 +482,12 @@ public class VistaGrafica extends  JFrame implements IVista {
                 2. Después, cada jugador sumará los valores del resto de cartas que tengan boca arriba. Sumar este total con el de las cartas sumadas en el punto anterior.
                 3. El ganador sera quien tenga menos puntos negativos acumulados.
                 4. En caso de empate ganara quien tenga menos cartas en su area de juego (las que estan dadas vuelta tambien se cuentan).""");
-        setContentPane(panelReglas);
-        panelReglas.updateUI();
+    }
+
+    private void mostrarPanelAyuda(String texto) {
+        ayudaText.setText(texto);
+        ayudaText.setCaretPosition(0);
+        setContentPane(panelAyuda);
+        panelAyuda.updateUI();
     }
 }
