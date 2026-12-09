@@ -26,10 +26,6 @@ public class Carnaval implements Serializable {
         this.cartas.add(carta);
     }
 
-    private boolean puedeAgarrarCarnaval(Carta cartaTirada) {
-        return   this.cartas.size() > cartaTirada.getValor();
-    }
-
     public void validarEleccion(Carta cartaTirada, List<Integer> cartasElegidas) throws JuegoException {
         List<Integer> revisadas = new ArrayList<>();
         for (int cartaElegida : cartasElegidas) {
@@ -41,15 +37,13 @@ public class Carnaval implements Serializable {
             }
             revisadas.add(cartaElegida);
         }
-        if (!this.puedeAgarrarCarnaval(cartaTirada)) {
+        if (this.cartas.size() <= cartaTirada.getValor()) {
             throw new JuegoException("La carta tirada: " + cartaTirada.toString() + " tiene mayor valor a la cantidad de cartas que hay en el carnaval", TipoException.CARTA_EXCEPTION);
         }
         for (int cartaElegida : cartasElegidas) {
             if (this.estaSalvada(cartaElegida, cartaTirada)) {
                 throw new JuegoException("Elegiste una carta salvada", TipoException.CARTA_EXCEPTION);
             }
-        }
-        for (int cartaElegida : cartasElegidas) {
             Carta carta = this.cartas.get(cartaElegida);
             if (!this.sePuedeAgarrar(carta, cartaTirada)) {
                 throw new JuegoException("La carta elegida: " + carta.toString() + " no se puede agarrar", TipoException.CARTA_EXCEPTION);
