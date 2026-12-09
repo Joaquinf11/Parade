@@ -19,7 +19,7 @@ public class VistaJuego implements Pantalla {
     private final Controlador controlador;
     private final VistaGrafica vista;
 
-    protected JPanel panelVentanaJuego;
+    private JPanel panelVentanaJuego;
     private JPanel panelJugador1;
     private JPanel panelJugador2;
     private JPanel panelJugador3;
@@ -106,7 +106,7 @@ public class VistaJuego implements Pantalla {
         analizarCartasButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                controlador.analizarCartasCarnaval(cartasElegidasCarnaval);
+                controlador.agarrarCartasCarnaval(cartasElegidasCarnaval);
             }
         });
         analizarCartasButton.setEnabled(false);

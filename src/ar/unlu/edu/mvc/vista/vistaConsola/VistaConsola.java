@@ -35,6 +35,8 @@ public class VistaConsola extends JFrame implements IVista {
         setTitle("PARADE");
         setExtendedState(Frame.MAXIMIZED_BOTH);
         areaSalida.setEditable(false);
+        areaSalida.setMargin(new Insets(10, 15, 10, 15));
+        entradaField.setMargin(new Insets(5, 15, 5, 15));
         setContentPane(panelPrincipal);
         setVisible(true);
 
@@ -109,7 +111,7 @@ public class VistaConsola extends JFrame implements IVista {
             for (String parte : partes) {
                 cartasElegidas.add(Integer.parseInt(parte) - 1);
             }
-            controlador.analizarCartasCarnaval(cartasElegidas);
+            controlador.agarrarCartasCarnaval(cartasElegidas);
         }
         catch (NumberFormatException e){
             procesarComandos(entrada);

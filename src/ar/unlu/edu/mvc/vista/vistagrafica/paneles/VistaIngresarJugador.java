@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.event.*;
 
 public class VistaIngresarJugador implements Pantalla {
-    protected JPanel panelIngresarJugador;
+    private JPanel panelIngresarJugador;
     private JLabel lTitulo;
     private JTextField nombre;
     private JPanel panelCentro;
