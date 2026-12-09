@@ -28,6 +28,10 @@ public class VistaConsola extends JFrame implements IVista {
     private final ActionListener actionIngresarJugador;
     private ActionListener actionElegirCartas;
     private final ActionListener actionTirarCarta;
+    private final ActionListener actionGuardarPartida;
+    private final ActionListener actionCargarPartida;
+    private ActionListener actionActual;
+    private ActionListener ultimoAction;
 
     
     public VistaConsola(){
@@ -46,9 +50,9 @@ public class VistaConsola extends JFrame implements IVista {
                 switch (entradaField.getText()){
                     case "0" ->{controlador.removeJugador(jugador); dispose();}
                     case "1" -> { mostrarMensaje("Ingrese el nombre del Jugador ");
-                                  sacarTodosLosAction();
-                                  entradaField.addActionListener(actionIngresarJugador);}
+                                  actionActual = actionIngresarJugador;}
                     case "2" -> controlador.empezarPartida();
+                    case "3" -> pedirNombrePartida(actionCargarPartida);
                     default ->  procesarComandos(entradaField.getText());
 
                 }
@@ -102,6 +106,41 @@ public class VistaConsola extends JFrame implements IVista {
                 }
             }
         };
+
+        this.actionGuardarPartida = new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String nombrePartida = entradaField.getText().trim();
+                entradaField.setText("");
+                mostrarMensaje(nombrePartida);
+                restaurarUltimoAction();
+                controlador.guardarPartida(nombrePartida);
+            }
+        };
+
+        this.actionCargarPartida = new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String nombrePartida = entradaField.getText().trim();
+                entradaField.setText("");
+                mostrarMensaje(nombrePartida);
+                restaurarUltimoAction();
+                controlador.cargarPartida(nombrePartida);
+            }
+        };
+
+        this.actionActual = actionMenuInicial;
+        entradaField.addActionListener(e -> actionActual.actionPerformed(e));
+    }
+
+    private void pedirNombrePartida(ActionListener accion) {
+        mostrarMensaje("Ingrese el nombre de la partida");
+        ultimoAction = actionActual;
+        actionActual = accion;
+    }
+
+    private void restaurarUltimoAction() {
+        actionActual = ultimoAction;
     }
 
     private void convertirCartasElegidasAInteger(String entrada) {
@@ -137,15 +176,7 @@ public class VistaConsola extends JFrame implements IVista {
     public void jugadorAgregado(String nombre) {
         if (nombre.equals(this.jugador)) {
             mostrarMensaje("Jugador agregado con exito");
-            sacarTodosLosAction();
-            entradaField.addActionListener(this.actionMenuInicial);
-        }
-    }
-
-    private void sacarTodosLosAction(){
-        ActionListener[] listeners = entradaField.getActionListeners();
-        for (ActionListener listener : listeners) {
-            entradaField.removeActionListener(listener);
+            actionActual = actionMenuInicial;
         }
     }
 
@@ -208,22 +239,20 @@ public class VistaConsola extends JFrame implements IVista {
                 0-Salir
                 1-Agregar Jugador
                 2-Comenzar Partida
+                3-Cargar Partida
                 """;
     }
 
     private void setActionMenuInicial() {
-       sacarTodosLosAction();
-       entradaField.addActionListener(actionMenuInicial);
+       actionActual = actionMenuInicial;
     }
 
     public void setActionTirarCartaField() {
-        sacarTodosLosAction();
-        entradaField.addActionListener(actionTirarCarta);
+        actionActual = actionTirarCarta;
     }
 
     public void setActionElegirCarta() {
-        sacarTodosLosAction();
-        entradaField.addActionListener(actionElegirCartas);
+        actionActual = actionElegirCartas;
     }
 
     public void setControlador(Controlador controlador) {
@@ -247,6 +276,7 @@ public class VistaConsola extends JFrame implements IVista {
             case REGLAS -> mostrarReglas();
             case TABLA ->  mostrarTabla(this.controlador.getJugadoresTabla());
             case NUEVA_PARTIDA -> this.controlador.nuevaPartida();
+            case GUARDAR_PARTIDA -> pedirNombrePartida(actionGuardarPartida);
             case COMANDOS->  mostrarMensaje("""
                                                 salir: cierra la consola
                                                 clear: limpia la pantalla de la consola
@@ -259,7 +289,8 @@ public class VistaConsola extends JFrame implements IVista {
                                                 finalizar turno: en caso de que no puedas agarrar cartas del carnaval ingresa este comando
                                                 mazo: muestra la cantidad de cartas que quedan en el mazo
                                                 tabla: muestra las puntuaciones de todos los jugadores
-                                                nueva partida: inicia una nueva partida cuando la actual termino""");
+                                                nueva partida: inicia una nueva partida cuando la actual termino
+                                                guardar partida: guarda la partida actual (solo al comienzo de tu turno)""");
             case COMANDO_INVALIDO ->  mostrarMensaje("El comando es invalido, ingrese comandos para ver los comandos dispobiles");
         }
     }

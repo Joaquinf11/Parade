@@ -16,7 +16,7 @@ public class Juego extends ObservableRemoto implements IJuego {
     private transient int vistasConectadas;
 
     public Juego() {
-        this.jugadores = new LinkedList<>();
+        this.jugadores = new ArrayList<>();
         this.partida = new Partida(this.jugadores, this);
         this.tablaTop = cargarTablaTop();
     }
