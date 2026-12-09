@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import javax.swing.*;
+import javax.swing.text.DefaultCaret;
 import java.awt.*;
 
 public class VistaConsola extends JFrame implements IVista {
@@ -40,6 +41,7 @@ public class VistaConsola extends JFrame implements IVista {
         setExtendedState(Frame.MAXIMIZED_BOTH);
         areaSalida.setEditable(false);
         areaSalida.setMargin(new Insets(10, 15, 10, 15));
+        ((DefaultCaret) areaSalida.getCaret()).setUpdatePolicy(DefaultCaret.ALWAYS_UPDATE);
         entradaField.setMargin(new Insets(5, 15, 5, 15));
         setContentPane(panelPrincipal);
         setVisible(true);
@@ -69,7 +71,6 @@ public class VistaConsola extends JFrame implements IVista {
                     procesarComandos(nombre);
                 }
                 else{
-                        mostrarMensaje(nombre);
                         jugador= nombre;
                         controlador.agregarJugador(nombre);
                         mostrarMensaje(menuInicial());
@@ -85,7 +86,6 @@ public class VistaConsola extends JFrame implements IVista {
                 if (esComandoValido(entrada)) {
                     procesarComandos(entrada);}
                 else {
-                     mostrarMensaje(entrada);
                      convertirCartaElegidaAInteger(entrada);
                 }
                  entradaField.setText("");
@@ -101,7 +101,6 @@ public class VistaConsola extends JFrame implements IVista {
                 if (esComandoValido(entrada)) {
                     procesarComandos(entrada);
                 } else {
-                    mostrarMensaje(entrada);
                     convertirCartasElegidasAInteger(entrada);
                 }
             }
@@ -112,7 +111,6 @@ public class VistaConsola extends JFrame implements IVista {
             public void actionPerformed(ActionEvent e) {
                 String nombrePartida = entradaField.getText().trim();
                 entradaField.setText("");
-                mostrarMensaje(nombrePartida);
                 restaurarUltimoAction();
                 controlador.guardarPartida(nombrePartida);
             }
@@ -123,14 +121,20 @@ public class VistaConsola extends JFrame implements IVista {
             public void actionPerformed(ActionEvent e) {
                 String nombrePartida = entradaField.getText().trim();
                 entradaField.setText("");
-                mostrarMensaje(nombrePartida);
                 restaurarUltimoAction();
                 controlador.cargarPartida(nombrePartida);
             }
         };
 
         this.actionActual = actionMenuInicial;
-        entradaField.addActionListener(e -> actionActual.actionPerformed(e));
+        entradaField.addActionListener(e -> {
+            mostrarEntrada(entradaField.getText());
+            actionActual.actionPerformed(e);
+        });
+    }
+
+    private void mostrarEntrada(String entrada) {
+        areaSalida.append("\n> " + entrada + "\n");
     }
 
     private void pedirNombrePartida(ActionListener accion) {
@@ -260,8 +264,6 @@ public class VistaConsola extends JFrame implements IVista {
     }
 
     public void procesarComandos(String comando){
-        areaSalida.append(comando + "\n");
-
         Comando c = fromString(comando);
         switch (c){
             case SALIR -> {this.controlador.removeJugador(this.jugador); dispose();}
@@ -311,8 +313,6 @@ public class VistaConsola extends JFrame implements IVista {
 
     public void mostrarMensaje(String mensaje) {
         areaSalida.append(mensaje + "\n");
-        areaSalida.setCaretPosition(areaSalida.getDocument().getLength());
-        areaSalida.updateUI();
     }
 
     @Override
@@ -361,7 +361,6 @@ public class VistaConsola extends JFrame implements IVista {
         areaSalida.append("CARNAVAL \n");
         List<String> cartasCarnaval= this.controlador.listarCartasCarnaval();
         areaSalida.append(cartasToString(cartasCarnaval));
-        areaSalida.updateUI();
     }
 
     @Override
@@ -384,7 +383,6 @@ public class VistaConsola extends JFrame implements IVista {
         areaSalida.append("CARTAS EN MANO \n");
         List<String> cartasMano=this.controlador.listarCartasEnMano();
         areaSalida.append(cartasToString(cartasMano));
-        areaSalida.updateUI();
     }
 
     public void mostrarArea(String jugador) {
