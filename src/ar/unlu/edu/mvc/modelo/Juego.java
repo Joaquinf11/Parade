@@ -190,7 +190,7 @@ public class Juego extends ObservableRemoto implements IJuego {
         if (this.partida.estaEnCurso()) {
             throw new JuegoException("Ya hay una partida en curso", TipoException.PARTIDA_EN_CURSO);
         }
-        if (!sePuedeComenzar()) {
+        if (this.jugadores.size() <= 1) {
             throw new JuegoException("Faltan jugadores", TipoException.FALTAN_JUGADORES);
         }
         validarTodasLasVistasTienenJugador();
@@ -235,9 +235,6 @@ public class Juego extends ObservableRemoto implements IJuego {
         return this.partida.getGanador();
     }
 
-    private boolean sePuedeComenzar() {
-        return this.jugadores.size() > 1;
-    }
 
     @Override
     public Collection<List<String>> listarCartasArea(String nombreJugador) throws RemoteException {
