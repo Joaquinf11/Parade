@@ -37,7 +37,5 @@ public interface IVista {
 
     void partidaCargada();
 
-    void mostrarMenuInicial();
-
     void abandonoJugador();
 }

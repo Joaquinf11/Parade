@@ -227,8 +227,7 @@ public class VistaConsola extends JFrame implements IVista {
         iniciarJuego();
     }
 
-    @Override
-    public void mostrarMenuInicial() {
+    private void mostrarMenuInicial() {
         setActionMenuInicial();
         areaSalida.append(menuInicial());
     }

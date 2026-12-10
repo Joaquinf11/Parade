@@ -23,6 +23,7 @@ public class VistaGrafica extends  JFrame implements IVista {
     private VistaMenuInicial vistaMenuInicial;
     private VistaIngresarJugador vistaIngresarJugador;
     private VistaCargarPartida vistaCargarPartida;
+    private VistaGuardarPartida vistaGuardarPartida;
     private VistaJuego vistaJuego;
 
     private String jugador;
@@ -112,9 +113,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         guardarItem.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                String nombrePartida= (String) JOptionPane.showInputDialog(getContentPane(),"Ingrese nombre de la partida",
-                                                                            "Guardar Partida",JOptionPane.INFORMATION_MESSAGE);
-                controlador.guardarPartida(nombrePartida);
+                mostrarGuardarPartida();
             }
         });
         salir.add(guardarItem);
@@ -242,6 +241,11 @@ public class VistaGrafica extends  JFrame implements IVista {
         mostrar(this.vistaCargarPartida);
     }
 
+    private void mostrarGuardarPartida(){
+        setContentPane(this.vistaGuardarPartida.getPanel());
+        this.vistaGuardarPartida.getPanel().updateUI();
+    }
+
     public void mostrarVentanaJuego(){
         mostrar(this.vistaJuego);
     }
@@ -323,6 +327,7 @@ public class VistaGrafica extends  JFrame implements IVista {
         this.vistaMenuInicial = new VistaMenuInicial(this.controlador,this);
         this.vistaIngresarJugador = new VistaIngresarJugador(this.controlador, this);
         this.vistaCargarPartida = new VistaCargarPartida(this.controlador, this);
+        this.vistaGuardarPartida = new VistaGuardarPartida(this.controlador, this);
 
         this.panelMensaje= new JPanel();
         this.panelMensaje.setLayout(new GridBagLayout());
