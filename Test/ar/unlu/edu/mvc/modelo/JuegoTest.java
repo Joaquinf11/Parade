@@ -259,6 +259,23 @@ class JuegoTest {
     }
 
     @Test
+    public void probandoAccionesConJugadorInexistenteLanzanExcepcion() {
+        Juego juego = juegoEmpezado();
+        String turno = turnoDe(juego);
+        List<String> carnavalAntes = carnavalDe(juego);
+
+        JuegoException tirar = assertThrows(JuegoException.class, () -> juego.tirarCarta("Zoe", 0));
+        JuegoException agarrar = assertThrows(JuegoException.class, () -> juego.agarrarCartasCarnaval("Zoe", new ArrayList<>()));
+        JuegoException finalizar = assertThrows(JuegoException.class, () -> juego.finalizarTurno("Zoe"));
+
+        assertEquals("Jugador inexistente", tirar.getMessage());
+        assertEquals("Jugador inexistente", agarrar.getMessage());
+        assertEquals("Jugador inexistente", finalizar.getMessage());
+        assertEquals(turno, turnoDe(juego));
+        assertEquals(carnavalAntes, carnavalDe(juego));
+    }
+
+    @Test
     public void probandoAnalizarCartasCarnavalFueraDeTurnoLanzaExcepcion() throws JuegoException, RemoteException {
         Juego juego = juegoEmpezado();
         String turno = turnoDe(juego);

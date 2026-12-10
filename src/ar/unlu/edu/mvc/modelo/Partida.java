@@ -65,15 +65,15 @@ public class Partida implements Serializable {
         this.ronda.notificarCarga();
     }
 
-    public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
+    public void tirarCarta(Jugador jugador, int cartaElegida) throws JuegoException {
         this.ronda.tirarCarta(jugador, cartaElegida);
     }
 
-    public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
+    public void agarrarCartasCarnaval(Jugador jugador, List<Integer> cartasElegidas) throws JuegoException {
         this.ronda.agarrarCartasCarnaval(jugador, cartasElegidas);
     }
 
-    public void finalizarTurno(String jugador) throws JuegoException {
+    public void finalizarTurno(Jugador jugador) throws JuegoException {
         this.ronda.finTurno(jugador);
     }
 

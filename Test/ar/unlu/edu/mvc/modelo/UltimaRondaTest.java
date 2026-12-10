@@ -74,7 +74,7 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
 
         assertTrue(jugador.getCartas().isEmpty());
         assertEquals(1, carnaval.getCartas().size());
@@ -88,7 +88,7 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta(ronda.getJugadorTurno(), 0));
         assertEquals("La carta elegida no existe", excepcion.getMessage());
     }
 
@@ -100,7 +100,7 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno().getNombre()));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno()));
         assertEquals("Debes tirar una carta antes de finalizar tu turno", excepcion.getMessage());
     }
 
@@ -113,9 +113,9 @@ class UltimaRondaTest {
         Queue<Jugador> jugadores = new LinkedList<>(List.of(jugador));
         UltimaRonda ronda = new UltimaRonda(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno().getNombre()));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno()));
         assertEquals("Debes elegir cartas del carnaval antes de finalizar turno", excepcion.getMessage());
     }
 
@@ -128,8 +128,8 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
-        ronda.finTurno(ronda.getJugadorTurno().getNombre());
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
+        ronda.finTurno(ronda.getJugadorTurno());
 
         // A diferencia de Ronda.finTurno, UltimaRonda.finTurno nunca saca una
         // carta nueva del mazo: en la ultima ronda se juega solo con lo que
@@ -167,13 +167,13 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
-        ronda.agarrarCartasCarnaval(ronda.getJugadorTurno().getNombre(), List.of());
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
+        ronda.agarrarCartasCarnaval(ronda.getJugadorTurno(), List.of());
         assertFalse(jugadorA.tiene6colores());
         assertEquals(jugadorB, ronda.getJugadorTurno());
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
-        ronda.agarrarCartasCarnaval(ronda.getJugadorTurno().getNombre(), List.of(0));
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
+        ronda.agarrarCartasCarnaval(ronda.getJugadorTurno(), List.of(0));
 
         assertEquals(1, jugadorB.getCantidadCartasColor(Color.ROJO));
         assertTrue(jugadorA.getCartas().isEmpty());
@@ -190,7 +190,7 @@ class UltimaRondaTest {
         ronda.cambiarTurno();
         ronda.setTiroCarta(true);
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno("elias"));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(new Jugador("elias")));
 
         assertEquals("No es tu turno", excepcion.getMessage());
         assertEquals("joaquin", ronda.getJugadorTurno().getNombre());
@@ -202,7 +202,7 @@ class UltimaRondaTest {
         UltimaRonda ronda = new UltimaRonda(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno().getNombre()));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(ronda.getJugadorTurno()));
         assertEquals("Debes tirar una carta antes de finalizar tu turno", excepcion.getMessage());
     }
 }

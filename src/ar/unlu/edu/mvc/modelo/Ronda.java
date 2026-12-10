@@ -28,7 +28,7 @@ public class Ronda implements Serializable {
         this.tiroCarta = false;
     }
 
-    public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
+    public void tirarCarta(Jugador jugador, int cartaElegida) throws JuegoException {
         validarTurno(jugador);
         if (this.tiroCarta) {
             throw new JuegoException("Ya tiraste una carta en este turno");
@@ -42,7 +42,7 @@ public class Ronda implements Serializable {
         this.cartaTirada = carta;
     }
 
-    public void agarrarCartasCarnaval(String jugador, List<Integer> indiceCartasElegidas) throws JuegoException {
+    public void agarrarCartasCarnaval(Jugador jugador, List<Integer> indiceCartasElegidas) throws JuegoException {
         validarTurno(jugador);
         if (!this.tiroCarta) {
             throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval");
@@ -56,7 +56,7 @@ public class Ronda implements Serializable {
         this.finTurno(jugador);
     }
 
-    public void finTurno(String jugador) throws JuegoException {
+    public void finTurno(Jugador jugador) throws JuegoException {
         validarTurno(jugador);
         validarFinTurno();
         agarrarCartaMazo();
@@ -93,8 +93,8 @@ public class Ronda implements Serializable {
         this.partida.setUltimaRonda(this.jugadores);
     }
 
-    protected void validarTurno(String jugador) throws JuegoException {
-        if (!this.jugadorTurno.getNombre().equals(jugador)) {
+    protected void validarTurno(Jugador jugador) throws JuegoException {
+        if (!this.jugadorTurno.equals(jugador)) {
             throw new JuegoException("No es tu turno");
         }
     }
@@ -123,7 +123,7 @@ public class Ronda implements Serializable {
         return  this.jugadorTurno.tiene6colores() || !this.mazo.tieneCartas();
     }
 
-    public IJugador getJugadorTurno() {
+    public Jugador getJugadorTurno() {
         return this.jugadorTurno;
     }
 

@@ -155,6 +155,14 @@ public class Juego extends ObservableRemoto implements IJuego {
         }
     }
 
+    private Jugador obtenerJugador(String nombre) throws JuegoException {
+        Jugador jugador = buscarJugador(nombre);
+        if (jugador == null) {
+            throw new JuegoException("Jugador inexistente");
+        }
+        return jugador;
+    }
+
     private Jugador buscarJugador(String nombre) {
         for (Jugador jugador : this.jugadores) {
             if (jugador.getNombre().equals(nombre)) {
@@ -204,19 +212,19 @@ public class Juego extends ObservableRemoto implements IJuego {
     @Override
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException, RemoteException {
         validarPartidaEnCurso();
-        this.partida.tirarCarta(jugador, cartaElegida);
+        this.partida.tirarCarta(obtenerJugador(jugador), cartaElegida);
     }
 
     @Override
     public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException, RemoteException {
         validarPartidaEnCurso();
-        this.partida.agarrarCartasCarnaval(jugador, cartasElegidas);
+        this.partida.agarrarCartasCarnaval(obtenerJugador(jugador), cartasElegidas);
     }
 
     @Override
     public void finalizarTurno(String jugador) throws JuegoException, RemoteException {
         validarPartidaEnCurso();
-        this.partida.finalizarTurno(jugador);
+        this.partida.finalizarTurno(obtenerJugador(jugador));
     }
 
     public void registrarVictoria(Jugador ganador) {

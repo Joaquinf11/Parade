@@ -70,7 +70,7 @@ class RondaDescarteTest {
         Queue<Jugador> jugadores = new LinkedList<>(List.of(new Jugador("joaquin")));
         RondaDescarte ronda = new RondaDescarte(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
 
-        assertThrows(NullPointerException.class, () -> ronda.tirarCarta("joaquin", 0));
+        assertThrows(NullPointerException.class, () -> ronda.tirarCarta(new Jugador("joaquin"), 0));
     }
 
     @Test
@@ -80,7 +80,7 @@ class RondaDescarteTest {
         RondaDescarte ronda = new RondaDescarte(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta(ronda.getJugadorTurno(), 0));
         assertEquals("La carta elegida no existe", excepcion.getMessage());
     }
 
@@ -93,7 +93,7 @@ class RondaDescarteTest {
         RondaDescarte ronda = new RondaDescarte(jugadores, carnaval, new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
 
         assertTrue(jugador1.getCartas().isEmpty());
         assertTrue(carnaval.getCartas().isEmpty());
@@ -116,16 +116,16 @@ class RondaDescarteTest {
 
         assertEquals(jugadorA, ronda.getJugadorTurno());
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
         assertEquals(jugadorB, ronda.getJugadorTurno());
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
         assertEquals(jugadorA, ronda.getJugadorTurno());
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
         assertEquals(jugadorB, ronda.getJugadorTurno());
 
-        ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+        ronda.tirarCarta(ronda.getJugadorTurno(), 0);
 
         assertEquals(jugadorB, ronda.getJugadorTurno());
         assertEquals(List.of(jugadorA, jugadorB), List.copyOf(jugadores));
@@ -143,13 +143,13 @@ class RondaDescarteTest {
         ronda.cambiarTurno();
 
         for (int turno = 0; turno < 5; turno++) {
-            ronda.tirarCarta(ronda.getJugadorTurno().getNombre(), 0);
+            ronda.tirarCarta(ronda.getJugadorTurno(), 0);
         }
 
         assertEquals(jugadorC, ronda.getJugadorTurno());
         assertEquals(1, jugadorC.getCartas().size());
 
-        ronda.tirarCarta(jugadorC.getNombre(), 0);
+        ronda.tirarCarta(jugadorC, 0);
 
         assertTrue(jugadorA.getCartas().isEmpty());
         assertTrue(jugadorB.getCartas().isEmpty());
@@ -164,7 +164,7 @@ class RondaDescarteTest {
         RondaDescarte ronda = new RondaDescarte(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.agarrarCartasCarnaval("jugadorA", List.of(0)));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.agarrarCartasCarnaval(new Jugador("jugadorA"), List.of(0)));
 
         assertEquals("En la ronda de descarte no se agarran cartas del carnaval", excepcion.getMessage());
         assertEquals(1, jugadorA.getCartas().size());
@@ -179,7 +179,7 @@ class RondaDescarteTest {
         RondaDescarte ronda = new RondaDescarte(jugadores, new Carnaval(), new Mazo(), juego.getPartida());
         ronda.cambiarTurno();
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta("elias", 0));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.tirarCarta(new Jugador("elias"), 0));
 
         assertEquals("No es tu turno", excepcion.getMessage());
         assertEquals("joaquin", ronda.getJugadorTurno().getNombre());
@@ -194,7 +194,7 @@ class RondaDescarteTest {
         ronda.cambiarTurno();
         ronda.setTiroCarta(true);
 
-        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno("elias"));
+        JuegoException excepcion = assertThrows(JuegoException.class, () -> ronda.finTurno(new Jugador("elias")));
 
         assertEquals("No es tu turno", excepcion.getMessage());
         assertEquals("joaquin", ronda.getJugadorTurno().getNombre());
