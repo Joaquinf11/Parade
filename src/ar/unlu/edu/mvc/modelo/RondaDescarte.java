@@ -2,7 +2,6 @@ package ar.unlu.edu.mvc.modelo;
 
 
 import ar.unlu.edu.mvc.exceptions.JuegoException;
-import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -49,7 +48,7 @@ public class RondaDescarte extends Ronda implements Serializable {
 
     @Override
     public void agarrarCartasCarnaval(String jugador, List<Integer> cartasElegidas) throws JuegoException {
-        throw new JuegoException("En la ronda de descarte no se agarran cartas del carnaval", TipoException.CARTA_EXCEPTION);
+        throw new JuegoException("En la ronda de descarte no se agarran cartas del carnaval");
     }
 
     @Override

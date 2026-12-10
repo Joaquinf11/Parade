@@ -51,8 +51,14 @@ public class VistaConsola extends JFrame implements IVista {
             public void actionPerformed(ActionEvent e) {
                 switch (entradaField.getText()){
                     case "0" ->{controlador.removeJugador(jugador); dispose();}
-                    case "1" -> { mostrarMensaje("Ingrese el nombre del Jugador ");
-                                  actionActual = actionIngresarJugador;}
+                    case "1" -> {
+                        if (jugador != null) {
+                            mostrarMensaje("Tu jugador ya fue agregado");
+                        } else {
+                            mostrarMensaje("Ingrese el nombre del Jugador ");
+                            actionActual = actionIngresarJugador;
+                        }
+                    }
                     case "2" -> controlador.empezarPartida();
                     case "3" -> pedirNombrePartida(actionCargarPartida);
                     default ->  procesarComandos(entradaField.getText());
@@ -225,6 +231,11 @@ public class VistaConsola extends JFrame implements IVista {
     public void mostrarMenuInicial() {
         setActionMenuInicial();
         areaSalida.append(menuInicial());
+    }
+
+    @Override
+    public void jugadorInvalido() {
+        this.jugador = null;
     }
 
     @Override

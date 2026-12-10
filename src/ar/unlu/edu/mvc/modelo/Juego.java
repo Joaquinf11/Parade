@@ -3,7 +3,6 @@ package ar.unlu.edu.mvc.modelo;
 import ar.edu.unlu.rmimvc.observer.IObservadorRemoto;
 import ar.edu.unlu.rmimvc.observer.ObservableRemoto;
 import ar.unlu.edu.mvc.exceptions.JuegoException;
-import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.IOException;
 import java.rmi.RemoteException;
@@ -47,7 +46,7 @@ public class Juego extends ObservableRemoto implements IJuego {
 
     private void validarTodasLasVistasTienenJugador() throws JuegoException {
         if (this.jugadores.size() < this.vistasConectadas) {
-            throw new JuegoException("Todavia hay jugadores que no ingresaron su nombre", TipoException.FALTAN_JUGADORES);
+            throw new JuegoException("Todavia hay jugadores que no ingresaron su nombre");
         }
     }
 
@@ -59,10 +58,10 @@ public class Juego extends ObservableRemoto implements IJuego {
     @Override
     public void cargarPartida(String nombrePartida, String nombreJugador) throws JuegoException, RemoteException {
         if (this.partida.estaEnCurso()) {
-            throw new JuegoException("Ya hay una partida en curso", TipoException.PARTIDA_EN_CURSO);
+            throw new JuegoException("Ya hay una partida en curso");
         }
         if (buscarJugador(nombreJugador) == null) {
-            throw new JuegoException("Primero tenes que agregar tu jugador", TipoException.JUGADOR_INVALIDO);
+            throw new JuegoException("Primero tenes que agregar tu jugador");
         }
         validarTodasLasVistasTienenJugador();
         Partida guardada = recuperarPartida(nombrePartida);
@@ -80,24 +79,24 @@ public class Juego extends ObservableRemoto implements IJuego {
         try {
             recuperado = new Serializador(nombrePartida).recuperar();
         } catch (IOException | ClassNotFoundException e) {
-            throw new JuegoException("No se pudo cargar la partida", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("No se pudo cargar la partida");
         }
         if (!(recuperado instanceof Partida)) {
-            throw new JuegoException("No existe una partida con ese nombre", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("No existe una partida con ese nombre");
         }
         return (Partida) recuperado;
     }
 
     private void validarPartidaGuardada(Partida guardada) throws JuegoException {
         if (!guardada.estaEnCurso()) {
-            throw new JuegoException("La partida guardada ya termino", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("La partida guardada ya termino");
         }
         if (guardada.getJugadores().size() != this.jugadores.size()) {
-            throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada");
         }
         for (Jugador jugador : guardada.getJugadores()) {
             if (buscarJugador(jugador.getNombre()) == null) {
-                throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada", TipoException.PARTIDA_INVALIDA);
+                throw new JuegoException("Los jugadores agregados no coinciden con los de la partida guardada");
             }
         }
     }
@@ -105,13 +104,13 @@ public class Juego extends ObservableRemoto implements IJuego {
     @Override
     public void guardarPartida(String nombrePartida) throws JuegoException, IOException {
         if (!this.partida.estaEnCurso()) {
-            throw new JuegoException("No hay una partida en curso para guardar", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("No hay una partida en curso para guardar");
         }
         if (nombrePartida == null || nombrePartida.isBlank()) {
-            throw new JuegoException("Debe ingresar un nombre para guardar la partida", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("Debe ingresar un nombre para guardar la partida");
         }
         if (!this.partida.estaAlComienzoDelTurno()) {
-            throw new JuegoException("Solo se puede guardar al comienzo de un turno", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("Solo se puede guardar al comienzo de un turno");
         }
         new Serializador(nombrePartida).persistir(this.partida);
     }
@@ -168,15 +167,15 @@ public class Juego extends ObservableRemoto implements IJuego {
     @Override
     public void agregarJugador(String nombre) throws JuegoException, RemoteException {
         if (nombre.isEmpty()) {
-            throw new JuegoException("El nombre ingresado es invalido", TipoException.JUGADOR_INVALIDO);
+            throw new JuegoException("El nombre ingresado es invalido");
         } else if (this.jugadores.size() == 4) {
-            throw new JuegoException("No se pueden agregar mas jugadores", TipoException.JUGADOR_INVALIDO);
+            throw new JuegoException("No se pueden agregar mas jugadores");
         } else if (buscarJugador(nombre) == null) {
             Jugador jugador = new Jugador(nombre);
             this.jugadores.add(jugador);
             this.notificar(Evento.JUGADOR_AGREGADO);
         } else {
-            throw new JuegoException("El jugador ya se encuentra agregado", TipoException.JUGADOR_YA_AGREGADO);
+            throw new JuegoException("El jugador ya se encuentra agregado");
         }
     }
 
@@ -188,17 +187,17 @@ public class Juego extends ObservableRemoto implements IJuego {
 
     private void validarPuedeComenzar() throws JuegoException, RemoteException {
         if (this.partida.estaEnCurso()) {
-            throw new JuegoException("Ya hay una partida en curso", TipoException.PARTIDA_EN_CURSO);
+            throw new JuegoException("Ya hay una partida en curso");
         }
         if (this.jugadores.size() <= 1) {
-            throw new JuegoException("Faltan jugadores", TipoException.FALTAN_JUGADORES);
+            throw new JuegoException("Faltan jugadores");
         }
         validarTodasLasVistasTienenJugador();
     }
 
     private void validarPartidaEnCurso() throws JuegoException {
         if (!this.partida.estaEnCurso()) {
-            throw new JuegoException("No hay una partida en curso", TipoException.PARTIDA_INVALIDA);
+            throw new JuegoException("No hay una partida en curso");
         }
     }
 

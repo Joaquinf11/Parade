@@ -1,7 +1,6 @@
 package ar.unlu.edu.mvc.modelo;
 
 import ar.unlu.edu.mvc.exceptions.JuegoException;
-import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -30,27 +29,27 @@ public class Carnaval implements Serializable {
         List<Integer> revisadas = new ArrayList<>();
         for (int cartaElegida : cartasElegidas) {
             if (cartaElegida < 0 || cartaElegida >= this.cartas.size()) {
-                throw new JuegoException("La carta elegida del carnaval no existe", TipoException.CARTA_EXCEPTION);
+                throw new JuegoException("La carta elegida del carnaval no existe");
             }
             if (revisadas.contains(cartaElegida)) {
-                throw new JuegoException("No podes elegir la misma carta dos veces", TipoException.CARTA_EXCEPTION);
+                throw new JuegoException("No podes elegir la misma carta dos veces");
             }
             revisadas.add(cartaElegida);
         }
         if (this.cartas.size() <= cartaTirada.getValor()) {
-            throw new JuegoException("La carta tirada: " + cartaTirada.toString() + " tiene mayor valor a la cantidad de cartas que hay en el carnaval", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("La carta tirada: " + cartaTirada.toString() + " tiene mayor valor a la cantidad de cartas que hay en el carnaval");
         }
         for (int cartaElegida : cartasElegidas) {
             if (this.estaSalvada(cartaElegida, cartaTirada)) {
-                throw new JuegoException("Elegiste una carta salvada", TipoException.CARTA_EXCEPTION);
+                throw new JuegoException("Elegiste una carta salvada");
             }
             Carta carta = this.cartas.get(cartaElegida);
             if (!this.sePuedeAgarrar(carta, cartaTirada)) {
-                throw new JuegoException("La carta elegida: " + carta.toString() + " no se puede agarrar", TipoException.CARTA_EXCEPTION);
+                throw new JuegoException("La carta elegida: " + carta.toString() + " no se puede agarrar");
             }
         }
         if (cartasElegidas.size() < this.indicesParaAgarrar(cartaTirada).size()) {
-            throw new JuegoException("Podes seleccionar mas cartas del carnaval", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Podes seleccionar mas cartas del carnaval");
         }
     }
 

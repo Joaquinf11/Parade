@@ -25,6 +25,8 @@ public interface IVista {
 
     void jugadorAgregado(String jugador);
 
+    void jugadorInvalido();
+
     void actualizarCartasEnMano();
 
     void comienzoRondaDescarte();

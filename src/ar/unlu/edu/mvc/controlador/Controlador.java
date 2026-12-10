@@ -4,7 +4,6 @@ import ar.edu.unlu.rmimvc.cliente.IControladorRemoto;
 import ar.edu.unlu.rmimvc.observer.IObservableRemoto;
 import ar.unlu.edu.mvc.exceptions.JuegoException;
 
-import ar.unlu.edu.mvc.exceptions.TipoException;
 import ar.unlu.edu.mvc.modelo.IJuego;
 import ar.unlu.edu.mvc.modelo.IJugador;
 import ar.unlu.edu.mvc.vista.IVista;
@@ -119,12 +118,11 @@ public class Controlador implements IControladorRemoto {
             this.jugador = nombre;
         }catch (RemoteException e) {
             e.printStackTrace();
+            this.vista.jugadorInvalido();
         }
         catch (JuegoException e) {
             this.vista.mostrarMensaje(e.getMessage());
-            if (e.getTipo() == TipoException.JUGADOR_INVALIDO){
-                this.vista.mostrarMenuInicial();
-            }
+            this.vista.jugadorInvalido();
         }
     }
 

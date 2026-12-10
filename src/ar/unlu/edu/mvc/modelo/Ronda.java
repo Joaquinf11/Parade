@@ -1,7 +1,6 @@
 package ar.unlu.edu.mvc.modelo;
 
 import ar.unlu.edu.mvc.exceptions.JuegoException;
-import ar.unlu.edu.mvc.exceptions.TipoException;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -32,7 +31,7 @@ public class Ronda implements Serializable {
     public void tirarCarta(String jugador, int cartaElegida) throws JuegoException {
         validarTurno(jugador);
         if (this.tiroCarta) {
-            throw new JuegoException("Ya tiraste una carta en este turno", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Ya tiraste una carta en este turno");
         }
         validarCartaElegida(cartaElegida);
         Carta carta = sacarCartaJugadorTurno(cartaElegida);
@@ -46,7 +45,7 @@ public class Ronda implements Serializable {
     public void agarrarCartasCarnaval(String jugador, List<Integer> indiceCartasElegidas) throws JuegoException {
         validarTurno(jugador);
         if (!this.tiroCarta) {
-            throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Debes tirar una carta antes de elegir cartas del carnaval");
         }
         this.carnaval.validarEleccion(this.cartaTirada, indiceCartasElegidas);
         List<Carta> cartasElegidas = this.carnaval.sacarCartas(indiceCartasElegidas);
@@ -73,13 +72,13 @@ public class Ronda implements Serializable {
     protected void validarFinTurno() throws JuegoException {
         validarTiroCarta();
         if (this.carnaval.hayCartasParaAgarrar(this.cartaTirada)) {
-            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Debes elegir cartas del carnaval antes de finalizar turno");
         }
     }
 
     protected void validarTiroCarta() throws JuegoException {
         if (!this.tiroCarta) {
-            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("Debes tirar una carta antes de finalizar tu turno");
         }
     }
 
@@ -96,7 +95,7 @@ public class Ronda implements Serializable {
 
     protected void validarTurno(String jugador) throws JuegoException {
         if (!this.jugadorTurno.getNombre().equals(jugador)) {
-            throw new JuegoException("No es tu turno", TipoException.TURNO_INVALIDO);
+            throw new JuegoException("No es tu turno");
         }
     }
 
@@ -110,7 +109,7 @@ public class Ronda implements Serializable {
 
     protected void validarCartaElegida(int cartaElegida) throws JuegoException {
         if (cartaElegida < 0 || cartaElegida >= this.jugadorTurno.getCartas().size()) {
-            throw new JuegoException("La carta elegida no existe", TipoException.CARTA_EXCEPTION);
+            throw new JuegoException("La carta elegida no existe");
         }
     }
 

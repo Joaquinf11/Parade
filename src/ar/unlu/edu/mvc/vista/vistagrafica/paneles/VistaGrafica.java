@@ -228,6 +228,12 @@ public class VistaGrafica extends  JFrame implements IVista {
                                """);
     }
 
+    @Override
+    public void jugadorInvalido() {
+        this.jugador = null;
+        this.ultimaPantalla = this.vistaMenuInicial;
+    }
+
     public void mostrarIngresarJugador(){
         mostrar(this.vistaIngresarJugador);
     }
